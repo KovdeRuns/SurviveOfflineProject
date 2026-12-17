@@ -1,0 +1,12 @@
+# Generated offline bundles (rebuild with: python3 scripts/build_offline_book.py)
+dist/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+__pycache__/
+*.pyc

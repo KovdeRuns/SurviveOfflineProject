@@ -1,0 +1,45 @@
+name: Domain Expert Review / New Playbook
+description: Propose a new survival module, regional pack, or scientific review of an existing guide.
+title: "[Module/Review]: "
+labels: ["content", "needs-citation-review"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain / Pillar
+      options:
+        - "00 - Prepare Before Day 0 (Threats / Kit / Expert Roster)"
+        - "01 - Emergency First 72 Hours (Triage / Fire / Evacuation)"
+        - "02 - Health, Water & Sanitation"
+        - "03 - Animals & Ecosystems"
+        - "04 - Mind & Culture (Mental Health / Digital Detox)"
+        - "05 - Community Governance, Economy & Comms"
+        - "06 - Long-Term Continuity (Ancient Wisdom / Urban Salvage)"
+        - "07 - Bootstrap Kernel (Sutras / Simulations / Ratios)"
+        - "Regional / Climate Pack"
+        - "Translation / Accessibility"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What are you proposing or correcting?
+      description: Describe the protocol, scenario, or correction clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: citations
+    attributes:
+      label: Authoritative Citations / Sources
+      description: Required for medical, veterinary, water, sanitation, foraging, or electrical guidance (WHO, FEMA/CERT, FAO, AVMA, peer-reviewed papers).
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety & Offline-First Checks
+      options:
+        - label: This proposal contains NO weapons, explosives, unsafe DIY chemical synthesis, or unverified medical prescriptions.
+          required: true
+        - label: All critical steps are self-contained offline (no external links required to execute).
+          required: true
