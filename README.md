@@ -4,12 +4,17 @@
 
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/Docs%20License-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE.md)
 [![Offline-First](https://img.shields.io/badge/Format-Offline--First%20%7C%20Print--Ready-green.svg)](#offline-first-philosophy)
+[![Live Offline PWA](https://img.shields.io/badge/Live%20PWA-Install%20Offline-b45309.svg)](https://kovderuns.github.io/SurviveOfflineProject/)
+
+**Live Offline Handbook (PWA):** **[https://kovderuns.github.io/SurviveOfflineProject/](https://kovderuns.github.io/SurviveOfflineProject/)** *(open once on your phone or laptop and tap "Add to Home Screen" — works 100% in Airplane Mode, or press `Ctrl+P` to print as a binder).*
+
+![SurviveOffline Field Handbook Preview](assets/og-image.png)
 
 ---
 
 ## Why This Project Exists
 
-Modern civilization runs on fragile, tightly coupled digital networks. A global or regional Internet shutdown—whether triggered by **unchecked AI cyber-cascades**, **Carrington-class solar storms**, **subsea cable sabotage**, **EMP/geopolitical conflict**, **severe pandemics**, or **unknown existential threats**—rapidly cascades into failures of banking, water pumps, supply chains, healthcare, and social trust.
+Modern civilization runs on fragile, tightly coupled digital networks. A global or regional Internet and grid shutdown—whether triggered by **critical-infrastructure cyberattacks**, **Carrington-class solar storms**, **subsea cable sabotage**, **EMP/geopolitical conflict**, **severe pandemics**, or **prolonged extreme weather**—rapidly cascades into failures of banking, water pumps, supply chains, healthcare, and social trust.
 
 Most existing offline survival projects (such as Kiwix, Internet-in-a-Box, or local-LLM appliances) assume you still have **electricity, working computers, and technical expertise**, and they focus almost exclusively on human stockpiling.
 
@@ -115,6 +120,6 @@ We aim to **complement, not duplicate** existing open-knowledge initiatives:
 
 ---
 
-## Safety Disclaimer
+## Safety Disclaimer & Citations
 
-This project is an open-source educational and disaster-preparedness initiative. All medical, veterinary, sanitation, and electrical protocols must cite peer-reviewed research or authoritative institutional field manuals (WHO, ICRC, FAO, FEMA, AVMA). See [`CONTRIBUTING.md`](CONTRIBUTING.md) for our strict verification standards.
+This project is an open-source educational and disaster-preparedness initiative. It is **not** a substitute for licensed medical, veterinary, engineering, or emergency services when available. All medical, veterinary, sanitation, and water protocols cite authoritative institutional field manuals—see [`SOURCES.md`](SOURCES.md) for direct links and [`CONTRIBUTING.md`](CONTRIBUTING.md) for verification standards.

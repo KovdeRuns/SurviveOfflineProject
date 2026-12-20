@@ -58,7 +58,7 @@ No single neighborhood or village possesses salt, grain, timber, iron, and medic
 
 * **Peaceful Security:** Organize visible, rotating, strictly accountable neighborhood watch teams focused on **fire prevention, pharmacy/clinic/granary protection, and de-escalation**—never unaccountable vigilantism.
 * **Childcare & Micro-Schools:** Group children under rotating local teachers/parents so children stay safe, calm, and learning while adults manage logistics.
-* **When the Network Returns (Safe Reconnection):** Follow the air-gap quarantine steps in [`scenarios-and-tiers.md`](../00-prepare-before-day-0/scenarios-and-tiers.md#4-safe-reconnection-protocol-what-if-the-internet-returns)—never plug community backup drives straight into a newly restored network, and keep your local council and bulletin board active permanently.
+* **When the Network Returns (Safe Reconnection):** Follow the air-gap quarantine steps in [Chapter 11: Outage Tiers & Reconnection](../00-prepare-before-day-0/scenarios-and-tiers.md#4-safe-reconnection-protocol-what-if-the-internet-returns)—never plug community backup drives straight into a newly restored network, and keep your local council and bulletin board active permanently.
 
 ---
 

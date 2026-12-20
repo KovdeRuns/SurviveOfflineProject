@@ -11,7 +11,7 @@ Humans cannot thrive long-term in a dead ecosystem. This module provides scienti
 
 ### Hydration & Heat Safety
 * **Daily Water Baseline:** ~50–60 ml per kg of body weight per day (a 20 kg dog needs ~1–1.2 L/day; more in heat). Never allow pets to drink stagnant floodwater, chemical runoff, or sewage-contaminated puddles (high risk of *Leptospirosis* and *Giardia*).
-* **Heatstroke Prevention (No A/C):** Provide shade, airflow, and cool wet cloths on paws, belly, and inner thighs—never submerge an overheated animal in ice water.
+* **Heatstroke Prevention (No A/C):** Provide shade, active airflow (fanning), and cool wet cloths on paws, belly, and inner thighs—never submerge an overheated animal in ice water. Stop active cooling once body temperature drops to **`39.4°C (103°F)`** (if measurable) or panting slows, to avoid rebound hypothermia, and **never force-pour water into an exhausted or semi-conscious animal's mouth** (aspiration risk).
 
 ### Transitioning Off Commercial Pet Food (Safe Rationing)
 When bagged kibble runs out, transition gradually over 3–5 days if possible to prevent severe diarrhea:
@@ -43,7 +43,7 @@ In Tiers 3–4, cattle, goats, sheep, chickens, ducks, horses, and donkeys becom
 In sudden urban crises, abandoned pets and stray dogs/cats face starvation and can form stressed packs:
 * **Community Feeding & Water Stations:** Designate one supervised station at the perimeter of each block (away from children's play areas and food stores) using safe kitchen scraps and clean water.
 * **Zoonotic Disease & Bite Protocol:**  
-  * **Rabies Risk:** Any bite or scratch from an unvaccinated stray or wild mammal must be washed **immediately for 15 full minutes with soap and running water** (the single most effective zero-tech intervention to reduce viral load), followed by urgent medical evaluation if clinics/vaccines remain available.
+  * **Dog / Animal Bite & Rabies Risk:** Any dog, cat, or wild mammal bite or scratch must be washed **immediately for 15 full minutes with soap and running water** (the single most effective zero-tech intervention to reduce viral load), followed by urgent medical evaluation (rabies PEP / tetanus) as soon as clinics or vaccines remain available.
 
 ---
 

@@ -12,7 +12,7 @@ When outages stretch past months into years, stockpiles run out and lithium batt
 Unlike ancient humans who had to mine ore from rock, modern cities are the richest pre-refined mines in history. Salvaging existing materials prevents a drop to the Stone Age:
 * **Bicycles:** Chains, gears, and wheels convert into pedal-powered water pumps, grain mills, and tool grinders.
 * **Vehicle Steel & Rubber:** Leaf springs forge into durable axes, hoes, and machetes; tires become rugged footwear soles, hinges, and water-bucket seals.
-* **Glass & Metal Containers:** Clear glass bottles enable solar water disinfection (SODIS); dead refrigerators and chests become insulated root cellars or solar food dehydrators.
+* **Glass & Metal Containers:** Glass jars and bottles provide airtight, pest-proof storage for seeds, preserved foods, and clean water (note: standard soda-lime glass blocks UV-A—use clear **PET plastic** bottles for solar water disinfection / SODIS, per Eawag); dead refrigerators and chests become insulated root cellars or solar food dehydrators.
 * **Copper Wire & Fasteners:** Salvaged wiring, bolts, and nails serve as permanent structural joinery and electrical/mechanical repair stock.
 
 ---
@@ -22,7 +22,7 @@ Unlike ancient humans who had to mine ore from rock, modern cities are the riche
 Civilizations survive long-term not on microchips, but on **five basic materials**:
 1. **Salt (NaCl):** Essential human/animal electrolyte, meat/vegetable preservation, and hide curing.
 2. **Soap (Wood Ash Lye + Fat/Oil):** The #1 low-tech defense against dysentery, wound infections, and epidemics.
-3. **Charcoal:** Water filtration (adsorption), medical emergency poison binding (activated/fine charcoal under guidance), and clean high-heat forging/cooking.
+3. **Charcoal:** Coarse water pre-filtration (reducing odor and sediment—always boil or disinfect water afterward) and clean high-heat forging/cooking.
 4. **Lime / Wood Ash Mortar:** Disinfecting composting latrines, masonry construction, and traditional grain/egg preservation.
 5. **Clay & Natural Fibers:** Pest-proof pottery vessels for seed/grain storage, rope-making, and woven textiles.
 
@@ -31,8 +31,8 @@ Civilizations survive long-term not on microchips, but on **five basic materials
 ## 3. Biological & Passive Energy (Beyond Batteries)
 
 * **Passive Cooling & Heating:**
-  * **Zeer Pots:** Two nested unglazed clay pots with wet sand between them—evaporative cooling keeps vegetables and medicines cool with zero electricity.
-  * **Thermal Architecture:** Earth-bermed insulation, natural cross-ventilation/windcatchers (*badgirs*), and rocket stoves/mass heaters (reducing firewood consumption by up to 70–80%).
+  * **Zeer Pots:** Two nested unglazed clay pots with wet sand between them—evaporative cooling keeps vegetables and temperature-sensitive medicines cooler in **dry climates** with zero electricity (note: evaporative cooling fails in high humidity / monsoon conditions above `75% RH`; for insulin, follow the 28-day `15–30°C` rule and monitor glucose closely if heat-exposed).
+  * **Thermal Architecture:** Earth-bermed insulation, natural cross-ventilation/windcatchers (*badgirs*), and insulated rocket stoves/mass heaters (which burn far less firewood than open three-stone fires).
 * **Mechanical & Biological Power:**
   * Simple machines (pulleys, levers, Archimedes screws), small waterwheels/windmills for grinding grain.
   * **Working & Draft Animals:** Oxen, horses, donkeys, dogs, and carrier pigeons—self-replicating, grass-fueled transport, plowing, security, and messaging.

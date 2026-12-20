@@ -3,13 +3,13 @@
 **Applicable Tiers:** Tiers 1, 2, 3, and 4  
 > **Survival Sutra:** *Calm the breath before the mind; put away the dead glass, give the hands a task, and gather by the fire.*
 
-In a sudden Internet shutdown, **psychological shock and social media withdrawal strike within the first 2 to 6 hours**—long before physical hunger sets in. Managing panic and morale is a primary survival task.
+In a sudden Internet shutdown, **psychological shock and acute anxiety from lost connectivity can set in within the first few hours**—long before physical hunger does. Managing panic and morale is a primary survival task.
 
 ---
 
 ## 1. Understanding Digital Withdrawal (Why People Panic)
 
-1. **Dopamine Drop:** Heavy social media and short-form video use conditions the brain on rapid variable rewards. Abrupt cut-off causes real behavioral withdrawal: agitation, restlessness, headaches, brain fog, insomnia, and anxiety (peaking on **Days 2–5**).
+1. **Sudden Disconnection Stress:** Heavy social media and short-form video use conditions the brain to expect constant stimulation. Abrupt cut-off often triggers restlessness, irritability, poor sleep, and heightened anxiety during the first several days.
 2. **Information Starvation:** Not knowing if distant family is safe triggers catastrophic thinking and panic loops.
 3. **Loss of Social Identity & Coping:** For millions—especially teenagers, heavy gamers, and people living alone—online feeds are their primary social circle and emotional regulator.
 
@@ -34,7 +34,7 @@ In a sudden Internet shutdown, **psychological shock and social media withdrawal
 * **Scheduled Information Windows (Stop Rumor Chasing):**  
   Check AM/FM/shortwave radio or the neighborhood bulletin board **only at fixed times** (e.g., 8:00 AM and 6:00 PM). Predictability lowers chronic anxiety.
 * **Purpose Over Boredom:**  
-  Assign everyone—including teenagers and elders—a concrete daily role (water prep, cooking, inventory, teaching young kids, or **caring for pets/animals**, which is clinically proven to lower cortisol and blood pressure).
+  Assign everyone—including teenagers and elders—a concrete daily role (water prep, cooking, inventory, teaching young kids, or **caring for pets/animals**, which studies associate with lower stress and calmer heart rate).
 * **Sleep Hygiene Reset:**  
   Expect 2–4 nights of racing thoughts. Counter with bright morning sunlight, daytime physical work, and zero caffeine after noon. Sleep quality usually improves dramatically by Week 2.
 

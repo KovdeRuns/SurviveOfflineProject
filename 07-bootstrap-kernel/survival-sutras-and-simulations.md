@@ -57,12 +57,12 @@ Stripped of expensive gadgets—the **smallest raw-material kit** (fits in a sho
 
 Core numbers from which dozens of field solutions can be derived without a library:
 * **Human Hydration:** ~3–4 L/day baseline (drinking + basic hygiene); +1–2 L/day in extreme heat or heavy labor.
-* **WHO Homemade Oral Rehydration Solution (ORS)** *(for severe diarrhea/dehydration)*:  
-  **1 liter clean boiled water + 6 level teaspoons sugar + ½ level teaspoon salt.** *(Taste check: should be no saltier than tears.)*
+* **WHO/IFRC Homemade Oral Rehydration Solution (ORS)** *(for severe diarrhea/dehydration)*:  
+  **1 liter clean boiled water + 6 exact level teaspoons sugar + ½ exact level teaspoon salt.** *(Taste check: must be no saltier than tears. **Never heap spoons**—excess salt causes fatal hypernatremia; excess sugar worsens diarrhea. **Discard unused solution after 24 hours.**)*
 * **Lacto-Fermentation (Zero-Fridge Vegetable Preservation):**  
   **2%–3% salt by weight** (approx. 20–30g non-iodized salt per 1 kg vegetables/water), submerged completely below brine.
 * **Caloric Baseline:** ~2,000 kcal/day active adult; ~1,500 kcal/day low-activity survival floor.
-* **Shadow-Stick Direction Finding:** The shadow tip of a vertical stick moves **West → East**; the shortest shadow of the day marks **Solar Noon** (points true North in Northern Hemisphere, true South in Southern Hemisphere).
+* **Shadow-Stick Direction Finding:** The shadow tip of a vertical stick moves **West → East**; the shortest shadow of the day marks **Solar Noon** (points true North north of the Tropic of Cancer, true South south of the Tropic of Capricorn; between the tropics, noon shadow direction flips North/South depending on the season).
 
 ---
 

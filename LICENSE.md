@@ -2,8 +2,8 @@
 
 **SurviveOfflineProject** uses a dual-licensing model to maximize global replication, printing, translation, and offline distribution:
 
-## 1. Documentation, Guides, Diagrams & Stories
-All written guides, playbooks, Sutras, stories, and visual assets are licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**.
+## 1. Documentation, Guides, Diagrams & Stories (CC BY-SA 4.0)
+All written guides, playbooks, Sutras, stories, regional packs, and visual assets (`00-*` through `07-*`, `regional-packs/`, `assets/`, `README.md`, `ARCHITECTURE.md`, and generated handbook content) are licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**.
 
 You are free to:
 * **Share** — copy, print, mirror, and redistribute the material in any medium or format (paper binders, USB drives, community libraries, radio broadcasts).
@@ -15,5 +15,29 @@ Under the following terms:
 
 Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
-## 2. Companion Software, Build Scripts & Tools
-Any source code, PDF/EPUB generators, or offline packaging scripts added to this repository are licensed under the **MIT License**, allowing unrestricted use, modification, and distribution.
+## 2. Companion Software, Build Scripts & Tools (MIT License)
+All source code, build scripts, and offline packaging tools under `scripts/` (and `.github/workflows/`) are licensed under the **MIT License**:
+
+```text
+MIT License
+
+Copyright (c) 2026 SurviveOfflineProject Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

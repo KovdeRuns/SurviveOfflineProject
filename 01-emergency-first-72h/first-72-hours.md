@@ -11,8 +11,8 @@
 2. **Capture Water Immediately (Before Pressure Drops):**  
    If electricity is out, municipal water pumps fail within hours. Immediately fill clean jugs, pots, buckets, and bathtubs (sanitize tubs first or line with clean food-grade bags).
 3. **Protect Perishables & Medicines:**  
-   * Keep refrigerator/freezer doors **closed** (a closed fridge stays cold ~4 hours; a full freezer ~24–48 hours).
-   * Move temperature-sensitive medicines (e.g., **insulin**) to the coolest shaded interior spot or an evaporative clay-pot cooler (Zeer pot).
+   * Keep refrigerator/freezer doors **closed** (a closed fridge stays cold ~4 hours; a half-full freezer ~24 hours; a full freezer ~48 hours).
+   * Move temperature-sensitive medicines (e.g., **insulin**) to the coolest shaded interior spot. Most insulin remains usable at room temperature (`15–30°C / 59–86°F`) for up to **28 days** (FDA/CDC)—never freeze it. Evaporative clay-pot coolers (Zeer pots) help in dry heat, but **fail in humid monsoons (`>75% RH`)**; heat-exposed insulin loses potency, so monitor blood glucose closely.
 4. **High-Rise & Accessibility Check:**  
    * **Never use elevators** during unstable power.
    * Immediately knock on the doors of elderly, deaf, blind, or mobility-impaired neighbors—especially on upper floors—to confirm they have water, medications, and a buddy.
@@ -29,7 +29,7 @@
 
 * **Method 1 — Boiling (Gold Standard):** Filter out visible sediment through clean cloth, then bring to a **rolling boil for 1 full minute** (3 minutes above 2,000m / 6,500ft elevation).
 * **Method 2 — SODIS (Solar Disinfection):** Fill clear PET plastic bottles with clear water and leave in **direct full sunlight for 6 hours** (or 2 days if >50% cloudy).
-* **Method 3 — Household Bleach (Unscented 5–6% Sodium Hypochlorite only):** Add **2 drops per liter** (8 drops per gallon), stir, and wait **30 minutes** before drinking. (Double drops if water is cloudy, after straining.)
+* **Method 3 — Household Bleach (Plain unscented sodium hypochlorite ONLY—never splashless, color-safe, or scented):** For **5–6% bleach**, add **2 drops per liter** (8 drops/gallon); for **8.25% bleach**, add **2 drops per liter** (6 drops/gallon). Stir and wait **30 minutes** (double drops if still slightly cloudy after straining). After 30 minutes, water should have a **faint chlorine smell**—if not, repeat the dose and wait 15 more minutes. *(Note: bleach does **not** reliably kill *Cryptosporidium* parasites; boil water when possible—CDC/EPA.)*
 
 ### Fire Safety (Without 911 / Hydrants)
 * **Never** burn charcoal, gas camp stoves, or generators indoors (fatal carbon monoxide poisoning).
@@ -52,10 +52,10 @@
 ## Hours 24–72: Community Formation & Rationing
 
 1. **Display Window Signals:** Tape colored paper/cloth in a street-facing window (**Green** = OK, **Yellow** = Need non-urgent help/supplies, **Red** = Urgent medical emergency).
-2. **Form Your Block Cell:** Meet neighbors at daylight on Day 2 to establish a **5-Role Crisis Council** (see [`crisis-councils.md`](../05-community-governance/crisis-councils.md)) and set up a physical **Community Bulletin Board**.
-3. **Eat Perishables First:** Cook and share thawing meat/dairy with neighbors (community potlucks build instant trust and prevent waste) before touching dry rice, lentils, and canned goods.
-4. **Psychological Check-In:** Expect acute irritability, insomnia, and panic from social-media withdrawal and uncertainty—apply the grounding steps in [`digital-detox-and-pfa.md`](../04-mind-and-culture/digital-detox-and-pfa.md).
-5. **Deep Health & Animal Care:** For full water/sanitation/first-aid standards see [`water-health-sanitation.md`](../02-health-water-sanitation/water-health-sanitation.md); for companion animals, livestock, and strays see [`animals-and-ecosystems.md`](../03-animals-and-ecosystems/animals-and-ecosystems.md).
+2. **Form Your Block Cell:** Meet neighbors at daylight on Day 2 to establish a **5-Role Crisis Council** (see [Chapter 05: Neighborhood Leadership](../05-community-governance/crisis-councils.md)) and set up a physical **Community Bulletin Board**.
+3. **Eat Perishables First (Safely):** Cook and share thawing meat/dairy with neighbors **only if it still contains ice crystals or stayed at `≤4°C (40°F)`**—discard perishable meat, dairy, or leftovers held above `4°C (40°F)` for >2 hours (CDC: **never judge food safety by smell or taste**). Use safe perishables before touching dry rice, lentils, and canned goods.
+4. **Psychological Check-In:** Expect acute irritability, insomnia, and panic from sudden disconnection and uncertainty—apply the grounding steps in [Chapter 04: Panic, Withdrawal & Morale](../04-mind-and-culture/digital-detox-and-pfa.md).
+5. **Deep Health & Animal Care:** For full water/sanitation/first-aid standards see [Chapter 02: Health, Water & Toilets](../02-health-water-sanitation/water-health-sanitation.md); for companion animals, livestock, and strays see [Chapter 03: Pets, Livestock & Wildlife](../03-animals-and-ecosystems/animals-and-ecosystems.md).
 
 ---
 

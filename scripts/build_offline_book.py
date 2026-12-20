@@ -22,13 +22,16 @@ from __future__ import annotations
 import hashlib
 import html
 import re
+import shutil
 import struct
 import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 OUTPUT_FILE = DIST_DIR / "SurviveOfflineHandbook.html"
+SITE_URL = "https://kovderuns.github.io/SurviveOfflineProject/"
 
 # Ordered for an ordinary person in a real crisis: action first, reference at the back.
 CHAPTERS = [
@@ -57,13 +60,18 @@ AZ_INDEX = [
     ("Cats & Dogs (Safe vs. Toxic Foods)", "Ch. 03", "chapter-03"),
     ("Cash & Digital Payment Outage", "Ch. 06", "chapter-06"),
     ("Charcoal, Soap, Salt & Lime", "Ch. 07", "chapter-07"),
+    ("Choking (Adults, Children & Infants)", "Ch. 02", "chapter-02"),
+    ("CPR (Hands-Only Resuscitation)", "Ch. 02", "chapter-02"),
     ("Diarrhea & Homemade ORS Formula", "Ch. 02", "chapter-02"),
+    ("Dog / Animal Bites & Rabies Wash", "Ch. 02", "chapter-02"),
     ("Elevators & High-Rise Outages", "Ch. 01", "chapter-01"),
     ("Fermentation (Zero-Fridge Food)", "Ch. 08", "chapter-08"),
     ("Fire Safety Without 911/Hydrants", "Ch. 01", "chapter-01"),
     ("Floodwater & Leptospirosis Safety", "Ch. 09", "chapter-09"),
+    ("Fractures & Emergency Splinting", "Ch. 02", "chapter-02"),
     ("Heatwave & Passive Cooling (Zeer Pot)", "Ch. 09", "chapter-09"),
     ("Heirloom Seeds & Living Food", "Ch. 07", "chapter-07"),
+    ("Hypothermia & Cold Exposure", "Ch. 02", "chapter-02"),
     ("Insulin & Medicine Storage (No Fridge)", "Ch. 02", "chapter-02"),
     ("Leadership (5-Role Crisis Council)", "Ch. 05", "chapter-05"),
     ("Livestock & Working Animals", "Ch. 03", "chapter-03"),
@@ -143,17 +151,20 @@ def markdown_to_html(md_text: str, chapter_num: str) -> str:
             i += 1
             continue
 
-        # Headings
+        # Headings (shift chapter headings down 1 level so page has a single <h1>)
         m_heading = re.match(r"^(#{1,6})\s+(.*)$", stripped)
         if m_heading:
             level = len(m_heading.group(1))
             heading_text = m_heading.group(2)
-            if level == 2:
+            html_level = min(level + 1, 6)
+            if level == 1:
+                out.append(f'<h2 class="chapter-title">{render_inline(heading_text)}</h2>')
+            elif level == 2:
                 h2_count += 1
                 sec_id = f"ch-{chapter_num}-sec-{h2_count}"
-                out.append(f'<h2 id="{sec_id}">{render_inline(heading_text)}</h2>')
+                out.append(f'<h3 id="{sec_id}">{render_inline(heading_text)}</h3>')
             else:
-                out.append(f"<h{level}>{render_inline(heading_text)}</h{level}>")
+                out.append(f"<h{html_level}>{render_inline(heading_text)}</h{html_level}>")
             i += 1
             continue
 
@@ -216,13 +227,32 @@ def markdown_to_html(md_text: str, chapter_num: str) -> str:
             out.append(f"<ul>{''.join(items)}</ul>")
             continue
 
-        # Ordered list (detect Pocket Sutra card in Chapter 08)
+        # Ordered list (supports indented continuation lines & nested sub-bullets;
+        # detects Pocket Sutra card in Chapter 08)
         if re.match(r"^\d+\.\s+", stripped):
             items = []
-            while i < n and re.match(r"^\s*\d+\.\s+", lines[i]):
-                item_text = re.sub(r"^\s*\d+\.\s+", "", lines[i]).strip()
-                items.append(f"<li>{render_inline(item_text)}</li>")
+            while i < n and not lines[i][:1].isspace() and re.match(r"^\d+\.\s+", lines[i]):
+                item_text = re.sub(r"^\d+\.\s+", "", lines[i].strip())
+                parts = [render_inline(item_text)]
                 i += 1
+                while i < n and lines[i].strip() and lines[i][:1].isspace():
+                    sub = lines[i].strip()
+                    if re.match(r"^[-*]\s+", sub):
+                        sub_items: list[str] = []
+                        while (
+                            i < n
+                            and lines[i].strip()
+                            and lines[i][:1].isspace()
+                            and re.match(r"^[-*]\s+", lines[i].strip())
+                        ):
+                            sub_text = re.sub(r"^[-*]\s+", "", lines[i].strip())
+                            sub_items.append(f"<li>{render_inline(sub_text)}</li>")
+                            i += 1
+                        parts.append(f"<ul>{''.join(sub_items)}</ul>")
+                    else:
+                        parts.append(f"<br />{render_inline(sub)}")
+                        i += 1
+                items.append(f"<li>{''.join(parts)}</li>")
             list_class = ' class="sutra-card"' if (chapter_num == "08" and len(items) == 8) else ""
             out.append(f"<ol{list_class}>{''.join(items)}</ol>")
             continue
@@ -282,6 +312,19 @@ def build() -> Path:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#b45309" />
+  <meta name="description" content="100% offline, print-ready survival handbook for Internet and power blackouts: water, sanitation, first aid, animal care, mental health, and neighborhood resilience." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SurviveOffline — Field Survival Handbook" />
+  <meta property="og:description" content="100% offline, print-ready survival handbook for Internet and power blackouts: water, sanitation, first aid, animal care, mental health, and neighborhood resilience." />
+  <meta property="og:url" content="{SITE_URL}" />
+  <meta property="og:image" content="{SITE_URL}og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="SurviveOffline Field Handbook — 100% Offline, Zero-Grid Survival Guide" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SurviveOffline — Field Survival Handbook" />
+  <meta name="twitter:description" content="100% offline, print-ready survival handbook for Internet and power blackouts: water, sanitation, first aid, animal care, mental health, and neighborhood resilience." />
+  <meta name="twitter:image" content="{SITE_URL}og-image.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="SurviveOffline" />
@@ -310,21 +353,37 @@ def build() -> Path:
       --sidebar-w: 280px;
     }}
     body.dark {{
-      --bg: #0f1114;
-      --surface: #161a1f;
-      --surface-soft: #1f242c;
+      --bg: #000000;
+      --surface: #0b0d10;
+      --surface-soft: #14181e;
       --fg: #e6edf3;
-      --muted: #8b949e;
-      --border: #30363d;
+      --muted: #9aa4b0;
+      --border: #2a3038;
       --accent: #f59e0b;
       --accent-soft: #2e2410;
       --link: #58a6ff;
-      --warn-bg: #2b220b;
+      --warn-bg: #261e09;
       --warn-border: #f59e0b;
-      --caution-bg: #2d1215;
+      --caution-bg: #2a1013;
       --caution-border: #f85149;
-      --sutra-bg: #122130;
+      --sutra-bg: #0f1d2b;
       --sutra-border: #58a6ff;
+    }}
+    .skip-link {{
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #000;
+      padding: 0.65rem 1rem;
+      font-weight: 700;
+      z-index: 100;
+      text-decoration: none;
+    }}
+    .skip-link:focus {{
+      left: 0.5rem;
+      top: 0.5rem;
+      border-radius: 6px;
     }}
     * {{ box-sizing: border-box; }}
     html {{ scroll-behavior: smooth; }}
@@ -565,20 +624,20 @@ def build() -> Path:
       color: var(--accent);
       margin-bottom: 0.35rem;
     }}
-    section.chapter h1 {{
+    section.chapter h2.chapter-title, section.az-index h2.chapter-title {{
       margin-top: 0;
       font-size: 1.65rem;
       line-height: 1.2;
       padding-bottom: 0.5rem;
       border-bottom: 2px solid var(--border);
     }}
-    section.chapter h2 {{
+    section.chapter h3 {{
       font-size: 1.22rem;
       margin-top: 1.65rem;
       padding-bottom: 0.25rem;
       border-bottom: 1px solid var(--border);
     }}
-    section.chapter h3 {{ font-size: 1.04rem; margin-top: 1.2rem; }}
+    section.chapter h4 {{ font-size: 1.04rem; margin-top: 1.2rem; }}
     a {{ color: var(--link); }}
     blockquote.callout {{
       margin: 1rem 0;
@@ -732,6 +791,7 @@ def build() -> Path:
   </style>
 </head>
 <body>
+  <a class="skip-link no-print" href="#main-content">Skip to main content</a>
   <div class="mobile-bar no-print">
     <strong>SurviveOffline Handbook</strong>
     <div style="display:flex;gap:0.4rem;">
@@ -766,7 +826,7 @@ def build() -> Path:
       </div>
     </aside>
 
-    <main class="content">
+    <main id="main-content" class="content">
       <header class="hero">
         <span class="hero-tag">100% Offline &middot; Zero-Grid Ready &middot; Humans &amp; Animals</span>
         <h1>SurviveOffline Field Handbook</h1>
@@ -816,7 +876,7 @@ def build() -> Path:
 
       <section id="az-index" class="az-index">
         <div class="chapter-kicker">QUICK LOOKUP &middot; DIGITAL &amp; PRINT</div>
-        <h1>A–Z Everyday Emergency Index</h1>
+        <h2 class="chapter-title">A–Z Everyday Emergency Index</h2>
         <p>Use this index on screen or in a printed binder to jump straight to common topics without reading cover-to-cover.</p>
         <div class="az-grid">
           {''.join(az_html_items)}
@@ -825,18 +885,26 @@ def build() -> Path:
 
       <footer class="handbook-footer">
         <p><strong>Safety &amp; Medical Disclaimer:</strong> This handbook is an open-source educational and disaster-preparedness reference. It is <strong>not</strong> a substitute for licensed medical, veterinary, engineering, or emergency services when those services are available. Always verify local regulations and consult qualified professionals before a crisis.</p>
-        <p><strong>License &amp; Sharing (CC BY-SA 4.0):</strong> SurviveOfflineProject documentation is freely licensed under <em>Creative Commons Attribution-ShareAlike 4.0 International</em>. You are encouraged to print, mirror, translate, and share this handbook offline with attribution. Build ID: <code>__BUILD_HASH__</code>.</p>
+        <p><strong>v1.0 Scope Note:</strong> Covers immediate outage stabilization, water/sanitation, austere first aid (bleeding, burns, CPR, choking, bites, fractures, hypothermia, ORS), pet/livestock care, mental health, and community resilience. For childbirth, infant care, or advanced clinical/cold-climate emergencies, pair this binder with local Red Cross or Hesperian Health Guides manuals.</p>
+        <p><strong>License &amp; Sharing (CC BY-SA 4.0):</strong> SurviveOfflineProject documentation is freely licensed under <em>Creative Commons Attribution-ShareAlike 4.0 International</em> (build scripts under MIT). You are encouraged to print, mirror, translate, and share this handbook offline with attribution. Build ID: <code>__BUILD_HASH__</code>.</p>
       </footer>
     </main>
   </div>
 
   <script>
-    function toggleTheme() {{
-      document.body.classList.toggle('dark');
-      const isDark = document.body.classList.contains('dark');
+    function applyTheme(isDark) {{
+      document.body.classList.toggle('dark', isDark);
       const btn = document.getElementById('themeBtn');
-      if (btn) btn.textContent = isDark ? 'Light Mode' : 'Battery Dark';
+      if (btn) btn.textContent = isDark ? 'Light Mode' : 'OLED Dark';
     }}
+    function toggleTheme() {{
+      const next = !document.body.classList.contains('dark');
+      applyTheme(next);
+      try {{ localStorage.setItem('survive-offline-theme', next ? 'dark' : 'light'); }} catch (e) {{}}
+    }}
+    try {{
+      if (localStorage.getItem('survive-offline-theme') === 'dark') applyTheme(true);
+    }} catch (e) {{}}
 
     // Close mobile drawer when clicking a nav link
     document.querySelectorAll('.nav-link').forEach(link => {{
@@ -845,9 +913,10 @@ def build() -> Path:
       }});
     }});
 
-    // Persist checklist progress locally in browser (100% offline, never uploaded)
+    // Persist checklist progress locally using stable label-based keys (100% offline)
     document.querySelectorAll('input.task-cb').forEach((cb, idx) => {{
-      const key = 'survive-offline-task-' + idx;
+      const label = (cb.parentElement ? cb.parentElement.textContent : '').trim().slice(0, 64).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const key = 'survive-offline-task-' + (label || idx);
       try {{
         if (localStorage.getItem(key) === '1') cb.checked = true;
         cb.addEventListener('change', () => {{
@@ -856,28 +925,31 @@ def build() -> Path:
       }} catch (e) {{}}
     }});
 
-    // Instant offline keyword search across chapters
+    // Instant multi-word (token AND) offline search across chapters
     const searchBox = document.getElementById('searchBox');
     const searchStatus = document.getElementById('searchStatus');
     const chapters = Array.from(document.querySelectorAll('section.chapter'));
 
     searchBox.addEventListener('input', () => {{
-      const q = searchBox.value.trim().toLowerCase();
-      if (!q) {{
+      const raw = searchBox.value.trim();
+      const tokens = raw.toLowerCase().split(/\\s+/).filter(Boolean);
+      if (!tokens.length) {{
         chapters.forEach(ch => ch.style.display = '');
         searchStatus.style.display = 'none';
         return;
       }}
       let matches = 0;
       chapters.forEach(ch => {{
-        const hit = ch.textContent.toLowerCase().includes(q);
+        const text = ch.textContent.toLowerCase();
+        const hit = tokens.every(tok => text.includes(tok));
         ch.style.display = hit ? '' : 'none';
         if (hit) matches++;
       }});
+      const safeQ = raw.replace(/</g, '&lt;').replace(/>/g, '&gt;');
       searchStatus.style.display = 'block';
       searchStatus.innerHTML = matches > 0
-        ? `Showing <strong>${{matches}}</strong> chapter(s) matching "<strong>${{q.replace(/</g, '&lt;')}}</strong>". <a href="#" onclick="searchBox.value='';searchBox.dispatchEvent(new Event('input'));return false;">Clear search</a>`
-        : `No chapters matched "<strong>${{q.replace(/</g, '&lt;')}}</strong>". Try the <a href="#az-index" onclick="searchBox.value='';searchBox.dispatchEvent(new Event('input'));">A–Z Index</a>.`;
+        ? `Showing <strong>${{matches}}</strong> chapter(s) matching "<strong>${{safeQ}}</strong>". <a href="#" onclick="searchBox.value='';searchBox.dispatchEvent(new Event('input'));return false;">Clear search</a>`
+        : `No chapters matched "<strong>${{safeQ}}</strong>". Try the <a href="#az-index" onclick="searchBox.value='';searchBox.dispatchEvent(new Event('input'));">A–Z Index</a>.`;
     }});
 
     // Register Offline PWA Service Worker (activates over HTTPS / localhost; silent over file://)
@@ -985,7 +1057,6 @@ def write_pwa_assets(build_hash: str) -> None:
 const ASSETS = [
   './',
   './index.html',
-  './SurviveOfflineHandbook.html',
   './manifest.json',
   './icon.svg',
   './icon-192.png',
@@ -1028,6 +1099,9 @@ self.addEventListener('fetch', (event) => {{
     (DIST_DIR / "icon-512.png").write_bytes(make_compass_png(512))
     (DIST_DIR / "manifest.json").write_text(manifest_json, encoding="utf-8")
     (DIST_DIR / "sw.js").write_text(sw_js, encoding="utf-8")
+    og_src = ASSETS_DIR / "og-image.png"
+    if og_src.exists():
+        shutil.copy2(og_src, DIST_DIR / "og-image.png")
 
 
 if __name__ == "__main__":

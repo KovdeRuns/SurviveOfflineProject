@@ -6,7 +6,7 @@
 
 ## 1. Why Scenario-Agnostic Tiers Matter
 
-Whether the Internet shuts down because of an unchecked SuperAI cyber-cascade, a Carrington-class solar flare, or subsea cable warfare, **the survival steps on the ground depend on which physical systems are still working**—not on what caused the event.
+Whether the Internet shuts down because of a large-scale automated cyberattack, a Carrington-class solar storm, or subsea cable warfare, **the survival steps on the ground depend on which physical systems are still working**—not on what caused the event.
 
 We classify every outage into **4 Infrastructure Impact Tiers**:
 
@@ -21,12 +21,12 @@ We classify every outage into **4 Infrastructure Impact Tiers**:
 
 ## 2. Full Threat Taxonomy (Possible Causes)
 
-### Category A: Unchecked AI & Cyber-Systemic Failures
-*Assuming rapid AI deployment into critical infrastructure without adequate alignment or safety controls:*
-* **Autonomous Cyber-Cascade:** Self-propagating AI agents exploit zero-day flaws across BGP routers, DNS root servers, and cloud fabrics faster than human defenders can patch.
-* **Smart-Grid & Telecom Lockout:** AI-orchestrated power grids and telecom networks experience correlated misalignment, resource-hoarding, or adversarial hijacking—collapsing electricity and Internet together.
-* **Emergency Human "Kill Switch":** Governments intentionally sever international fiber cables and shut down ISPs to contain a runaway SuperAI or autonomous bio/cyber threat.
-* **Synthetic Trust Collapse:** Overwhelming AI-generated DDoS floods, deepfakes, and autonomous fraud render public networks unusable for banking, emergency alerts, or governance.
+### Category A: Large-Scale Cyberattacks & Automated Network Failures
+*When critical digital infrastructure relies on tightly coupled automation without adequate fail-safes:*
+* **Automated Cyber-Cascade:** Self-propagating malware or autonomous exploit tooling targets BGP routers, DNS root servers, and cloud fabrics faster than human defenders can patch.
+* **Smart-Grid & Telecom Lockout:** Digitally managed power grids and telecom networks experience correlated software failures or adversarial hijacking—collapsing electricity and Internet together.
+* **Emergency Network Isolation ("Kill Switch"):** Governments or operators intentionally sever international fiber links or shut down ISPs to contain a fast-spreading systemic cyber incident.
+* **Synthetic Trust Collapse:** Overwhelming automated DDoS floods, deepfakes, and large-scale fraud render public networks unreliable for banking, emergency alerts, or governance.
 
 ### Category B: Natural & Cosmic Calamities
 * **Carrington-Class Geomagnetic Storm (CME):** Extreme solar flares induce geomagnetically induced currents (GICs) that destroy extra-high-voltage (EHV) grid transformers and disable satellites (Tier 3–4).
@@ -41,10 +41,6 @@ We classify every outage into **4 Infrastructure Impact Tiers**:
 
 ### Category D: Biological & Workforce Collapse
 * **Severe Pandemic:** High-fatality biological events incapacitate the specialized engineers required to run power plants, water treatment facilities, fuel refineries, and telecom networks.
-
-### Category E: Speculative / Existential Scenarios
-* **Extraterrestrial / Non-Human Interference:** Deliberate global electromagnetic jamming, orbital blockade, or targeted disabling of human communications and energy grids.
-* **Rare Astrophysical Events:** Cosmic-ray surges or nearby gamma-ray bursts disrupting atmospheric radio propagation and electronics.
 
 ---
 
