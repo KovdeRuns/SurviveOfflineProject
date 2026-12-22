@@ -25,6 +25,7 @@ import re
 import shutil
 import struct
 import zlib
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,6 +33,9 @@ ASSETS_DIR = ROOT / "assets"
 DIST_DIR = ROOT / "dist"
 OUTPUT_FILE = DIST_DIR / "SurviveOfflineHandbook.html"
 SITE_URL = "https://kovderuns.github.io/SurviveOfflineProject/"
+EDITION_VERSION = "v1.0"
+EDITION_STATUS = "Community Review Edition"
+BUILD_DATE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 # Ordered for an ordinary person in a real crisis: action first, reference at the back.
 CHAPTERS = [
@@ -757,7 +761,26 @@ def build() -> Path:
       section.chapter, .hero, section.az-index {{ padding: 1.25rem 1.15rem; }}
     }}
 
+    .edition-note {{
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }}
+    .edition-note strong {{ color: var(--fg); }}
+
     /* Clean Print / PDF Mode */
+    @page {{
+      margin: 14mm 12mm 16mm;
+      @bottom-center {{
+        content: "SurviveOffline {EDITION_VERSION} ({EDITION_STATUS}) • Built {BUILD_DATE} • Verify latest: kovderuns.github.io/SurviveOfflineProject";
+        font-size: 7.5pt;
+        color: #555;
+      }}
+    }}
     @media print {{
       body, body.dark {{
         --bg: #fff;
@@ -828,10 +851,14 @@ def build() -> Path:
 
     <main id="main-content" class="content">
       <header class="hero">
-        <span class="hero-tag">100% Offline &middot; Zero-Grid Ready &middot; Humans &amp; Animals</span>
+        <span class="hero-tag">100% Offline &middot; Zero-Grid Ready &middot; {EDITION_VERSION} ({EDITION_STATUS})</span>
         <h1>SurviveOffline Field Handbook</h1>
         <p>Plain-language survival, health, animal care, mental health, and community resilience guidelines for Internet and power blackouts.</p>
-        <p><strong>How to use:</strong> Tap a quick-action card below, type a keyword in Search, or jump to the <strong>A–Z Everyday Index</strong> at the back. Press <strong>Ctrl+P</strong> to print as a physical waterproof binder.</p>
+        <p><strong>How to use:</strong> Tap a quick-action card below, type a keyword in Search, or jump to the <strong>A–Z Everyday Index</strong> at the back. Open once and tap <strong>Add to Home Screen</strong> so it works in Airplane Mode and auto-updates while you're online.</p>
+        <div class="edition-note">
+          <strong>{EDITION_VERSION} — {EDITION_STATUS}</strong> &middot; Built {BUILD_DATE} &middot; Build <code>__BUILD_HASH__</code><br />
+          This handbook is actively open for peer review by medics, vets, engineers, and local communities. If printing a paper backup now, consider printing just the <strong>Pocket Memory Card (Ch. 08)</strong> or using a <strong>3-ring binder</strong> so you only replace updated chapters as newer reviewed editions ship. Always verify the latest version at <code>kovderuns.github.io/SurviveOfflineProject</code>.
+        </div>
       </header>
 
       <div class="quick-grid-title">What Do You Need Right Now?</div>
@@ -886,7 +913,7 @@ def build() -> Path:
       <footer class="handbook-footer">
         <p><strong>Safety &amp; Medical Disclaimer:</strong> This handbook is an open-source educational and disaster-preparedness reference. It is <strong>not</strong> a substitute for licensed medical, veterinary, engineering, or emergency services when those services are available. Always verify local regulations and consult qualified professionals before a crisis.</p>
         <p><strong>v1.0 Scope Note:</strong> Covers immediate outage stabilization, water/sanitation, austere first aid (bleeding, burns, CPR, choking, bites, fractures, hypothermia, ORS), pet/livestock care, mental health, and community resilience. For childbirth, infant care, or advanced clinical/cold-climate emergencies, pair this binder with local Red Cross or Hesperian Health Guides manuals.</p>
-        <p><strong>License &amp; Sharing (CC BY-SA 4.0):</strong> SurviveOfflineProject documentation is freely licensed under <em>Creative Commons Attribution-ShareAlike 4.0 International</em> (build scripts under MIT). You are encouraged to print, mirror, translate, and share this handbook offline with attribution. Build ID: <code>__BUILD_HASH__</code>.</p>
+        <p><strong>License &amp; Sharing (CC BY-SA 4.0):</strong> SurviveOfflineProject documentation is freely licensed under <em>Creative Commons Attribution-ShareAlike 4.0 International</em> (build scripts under MIT). You are encouraged to print, mirror, translate, and share this handbook offline with attribution. Edition: <strong>{EDITION_VERSION} ({EDITION_STATUS})</strong> &middot; Built {BUILD_DATE} &middot; Build ID: <code>__BUILD_HASH__</code>.</p>
       </footer>
     </main>
   </div>
