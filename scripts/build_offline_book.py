@@ -47,9 +47,11 @@ CHAPTERS = [
     ("06", "Barter & Zero-Phone Comms", "Economy & Comms", "05-community-governance/barter-and-comms.md"),
     ("07", "Long-Term Living & Salvage", "Months to Years", "06-long-term-continuity/ancient-wisdom-and-urban-mine.md"),
     ("08", "Pocket Sutras & Field Ratios", "Quick Reference", "07-bootstrap-kernel/survival-sutras-and-simulations.md"),
-    ("09", "Tropical Monsoon & Heat", "Regional Pack", "regional-packs/tropical-monsoon.md"),
-    ("10", "Prepare Today (Before Day 0)", "Pre-Crisis", "00-prepare-before-day-0/before-day-0.md"),
-    ("11", "Outage Tiers & Reconnection", "Appendix", "00-prepare-before-day-0/scenarios-and-tiers.md"),
+    ("09", "Tropical Monsoon & Flood", "Climate Pack", "regional-packs/tropical-monsoon.md"),
+    ("10", "Sub-Zero Winter (-20°C+)", "Climate Pack", "regional-packs/sub-zero-winter.md"),
+    ("11", "Extreme Heat (35–45°C+) & Arid", "Climate Pack", "regional-packs/arid-extreme-heat.md"),
+    ("12", "Prepare Today (Before Day 0)", "Pre-Crisis", "00-prepare-before-day-0/before-day-0.md"),
+    ("13", "Outage Tiers & Reconnection", "Appendix", "00-prepare-before-day-0/scenarios-and-tiers.md"),
 ]
 
 # Plain-language A-Z Everyday Index (works on screen AND on printed paper!)
@@ -64,6 +66,7 @@ AZ_INDEX = [
     ("Boiling Water (Safe Duration)", "Ch. 02", "chapter-02"),
     ("Bulletin Boards (Analog News)", "Ch. 06", "chapter-06"),
     ("Cats & Dogs (Safe vs. Toxic Foods)", "Ch. 03", "chapter-03"),
+    ("Carbon Monoxide (CO) Winter Safety", "Ch. 10", "chapter-10"),
     ("Cash & Digital Payment Outage", "Ch. 06", "chapter-06"),
     ("Charcoal, Soap, Salt & Lime", "Ch. 07", "chapter-07"),
     ("Choking (Adults, Children & Infants)", "Ch. 02", "chapter-02"),
@@ -74,14 +77,17 @@ AZ_INDEX = [
     ("Diarrhea & Homemade ORS Formula", "Ch. 02", "chapter-02"),
     ("Dog / Animal Bites & Rabies Wash", "Ch. 02", "chapter-02"),
     ("Dopamine, Games & Offline Entertainment", "Ch. 04", "chapter-04"),
+    ("Dust Storms & Arid Eye/Lung Protection", "Ch. 11", "chapter-11"),
     ("Electric Fencing Failure (Livestock)", "Ch. 03", "chapter-03"),
     ("Elevators & High-Rise Outages", "Ch. 01", "chapter-01"),
+    ("Extreme Heatwaves (35–45°C+)", "Ch. 11", "chapter-11"),
     ("Fermentation (Zero-Fridge Food)", "Ch. 08", "chapter-08"),
     ("Fire Safety Without 911/Hydrants", "Ch. 01", "chapter-01"),
-    ("Flood & Fire Paper Protection (3-2-1)", "Ch. 10", "chapter-10"),
+    ("Flood & Fire Paper Protection (3-2-1)", "Ch. 12", "chapter-12"),
     ("Floodwater & Leptospirosis Safety", "Ch. 09", "chapter-09"),
     ("Fractures & Emergency Splinting", "Ch. 02", "chapter-02"),
-    ("Heatwave & Passive Cooling (Zeer Pot)", "Ch. 09", "chapter-09"),
+    ("Frostbite & Sub-Zero Micro-Shelter", "Ch. 10", "chapter-10"),
+    ("Heatstroke & Passive Cooling (Zeer Pot)", "Ch. 11", "chapter-11"),
     ("Heirloom Seeds & Living Food", "Ch. 07", "chapter-07"),
     ("Home Remedies (Sore Throat, Nausea, Bites)", "Ch. 02", "chapter-02"),
     ("Hypothermia & Cold Exposure", "Ch. 02", "chapter-02"),
@@ -95,12 +101,14 @@ AZ_INDEX = [
     ("Movies & Local Power-On Games", "Ch. 04", "chapter-04"),
     ("Pest-Proof Dry Grain Storage", "Ch. 07", "chapter-07"),
     ("Pet Stress, Escape & Indoor Toilets", "Ch. 03", "chapter-03"),
+    ("Pipe Bursts & Winter Water Draining", "Ch. 10", "chapter-10"),
     ("Pocket Survival Sutras (8 Rules)", "Ch. 08", "chapter-08"),
     ("Radio & Written Runner Comms", "Ch. 06", "chapter-06"),
     ("Rainwater Harvesting (First-Flush)", "Ch. 09", "chapter-09"),
-    ("Reconnecting Safely After Outage", "Ch. 11", "chapter-11"),
+    ("Reconnecting Safely After Outage", "Ch. 13", "chapter-13"),
     ("Sanitation & Two-Bucket Toilets", "Ch. 02", "chapter-02"),
     ("Smart Locks & Electric Gates (Override)", "Ch. 01", "chapter-01"),
+    ("Snow & Ice Melting for Drinking Water", "Ch. 10", "chapter-10"),
     ("Social Media Withdrawal", "Ch. 04", "chapter-04"),
     ("SODIS (Solar Water Disinfection)", "Ch. 02", "chapter-02"),
     ("Sore Throat (Salt Gargle, Ginger & Lemon)", "Ch. 02", "chapter-02"),
@@ -254,18 +262,24 @@ def markdown_to_html(md_text: str, chapter_num: str) -> str:
         # detects Pocket Sutra card in Chapter 08)
         if re.match(r"^\d+\.\s+", stripped):
             items = []
-            while i < n and not lines[i][:1].isspace() and re.match(r"^\d+\.\s+", lines[i]):
+            base_indent = len(lines[i]) - len(lines[i].lstrip())
+            while (
+                i < n
+                and lines[i].strip()
+                and (len(lines[i]) - len(lines[i].lstrip())) == base_indent
+                and re.match(r"^\d+\.\s+", lines[i].strip())
+            ):
                 item_text = re.sub(r"^\d+\.\s+", "", lines[i].strip())
                 parts = [render_inline(item_text)]
                 i += 1
-                while i < n and lines[i].strip() and lines[i][:1].isspace():
+                while i < n and lines[i].strip() and (len(lines[i]) - len(lines[i].lstrip())) > base_indent:
                     sub = lines[i].strip()
                     if re.match(r"^[-*]\s+", sub):
                         sub_items: list[str] = []
                         while (
                             i < n
                             and lines[i].strip()
-                            and lines[i][:1].isspace()
+                            and (len(lines[i]) - len(lines[i].lstrip())) > base_indent
                             and re.match(r"^[-*]\s+", lines[i].strip())
                         ):
                             sub_text = re.sub(r"^[-*]\s+", "", lines[i].strip())
@@ -306,7 +320,8 @@ def build() -> Path:
         "01": "Emergency & Care",
         "04": "Mind & Community",
         "07": "Living & Reference",
-        "10": "Prepare & Appendix",
+        "09": "Climate & Regional Packs",
+        "12": "Prepare & Appendix",
     }
 
     for num, short_title, category, rel_path in CHAPTERS:

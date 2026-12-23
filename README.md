@@ -79,7 +79,9 @@ SurviveOfflineProject/
 │   └── survival-sutras-and-simulations.md     # Pocket Sutras, tabletop crisis drills & field ratios
 │
 ├── regional-packs/
-│   └── tropical-monsoon.md                    # Reference Regional Pack (heat, floods, humidity & vector control)
+│   ├── tropical-monsoon.md                    # Climate Pack: Tropical floods, humidity & vector control
+│   ├── sub-zero-winter.md                     # Climate Pack: Freezing blackouts (-20°C+), pipes, CO & snow water
+│   └── arid-extreme-heat.md                   # Climate Pack: Extreme heatwaves (35–45°C+), dust storms & cooling
 │
 └── scripts/
     └── build_offline_book.py                  # Zero-dependency single-file HTML / print-to-PDF handbook builder
