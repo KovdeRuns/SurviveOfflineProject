@@ -22,6 +22,12 @@ When bagged kibble runs out, transition gradually over 3–5 days if possible to
 > [!CAUTION]
 > **Strictly Toxic to Dogs & Cats:** Onions, garlic, chives, grapes, raisins, chocolate, caffeine, alcohol, xylitol (artificial sweetener), macadamia nuts, and **cooked brittle bones** (splinter and perforate intestines).
 
+### Blackout Stress, Escape Prevention & Indoor Toilet Care
+* **Anxiety & Routine:** Pets read human panic and are easily rattled by sudden darkness, strange smells, or sirens. Keep a calm voice, familiar bedding, and predictable feeding/walk times; never punish stress whining or pacing.
+* **Escape Prevention:** Check manual latches on electric gates and smart doors immediately—keep dogs leashed and cats inside a secure room until neighborhood chaos settles.
+* **Indoor & Apartment Toilets:** When commercial cat litter runs out, substitute **shredded newspaper, clean dry sand, untreated sawdust, or wood pellets** (scoop daily and seal waste away from water sources). For apartment dogs when stairs/hazards block walks, designate one balcony or washable corner with layered newspaper/cloth pads.
+* **Basic Parasite Hygiene:** Without vet clinics, run hands daily over ears, neck, and paws to remove ticks promptly (pull straight out close to skin with fine tweezers, wash bite with soap/water), comb fleas with a fine-tooth comb dipped in soapy water, and sun-dry pet bedding regularly.
+
 ### Austere Veterinary First Aid
 * **Wounds:** Flush thoroughly with clean boiled-and-cooled water or mild saline (1 tsp salt per 500 ml clean water). Keep clean and dry; prevent licking with a makeshift cone or light wrap.
 * **Never Give Human Painkillers:** Ibuprofen, naproxen, and acetaminophen (paracetamol) are **highly toxic/fatal** to dogs and cats.
@@ -35,6 +41,17 @@ In Tiers 3–4, cattle, goats, sheep, chickens, ducks, horses, and donkeys becom
 * **Water Is Critical:** A lactating cow needs 50–100+ liters/day; goats/sheep need 4–10 liters/day; poultry need continuous fresh water. Plan gravity-fed troughs or rainwater catchment early.
 * **Fodder & Rotational Grazing:** Never overgraze a single paddock down to bare dirt. Rotate pastures, harvest crop residues (straw, husks), and dry surplus grass as hay before dry/winter seasons.
 * **Biosecurity & Quarantine:** Keep newly acquired or sick animals separated from the main herd for at least 14 days to prevent wiping out a community's breeding stock.
+
+### Handling & Containing Livestock Without Electric Fencing
+When grid or solar-energizer power fails, **livestock notice within hours that wires have stopped clicking or shocking** and will push through dead fences into crops or roads:
+* **First-24h Containment:** Immediately move cattle, goats, sheep, and pigs into **reinforced inner pens, barns, or mechanically latched paddocks** before they test dead electric lines.
+* **Zero-Electricity Physical Barriers:**
+  * *Immediate (Days 1–14):* Build dense **thorny brush kraals (*bomas*)**, stacked dead-hedges, woven bamboo/wood hurdles, or dry-stone walls—tightly packed thorn branches deter both escaping livestock and predators.
+  * *Long-Term (Tiers 3–4):* Plant **living fences** along pasture borders (local thorny hedges, agave, bougainvillea, bamboo, or osage orange) that self-repair and grow stronger every year.
+* **Active Herding, Rotational Tethering & Night Kraaling:**
+  * Assign rotating **human shepherds** (great role for older youth/elders) paired with trained herding or livestock-guardian dogs during daytime grazing.
+  * Use **rotational tethering** on short stakes only under supervision—check frequently for rope entanglement, shade, and fresh water.
+  * **Night Kraaling:** Always bring herds into an enclosed, predator-proof night pen near human shelters before dusk to protect against stray dog packs, wildlife, and theft.
 
 ---
 

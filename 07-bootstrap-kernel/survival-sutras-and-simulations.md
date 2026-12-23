@@ -59,6 +59,9 @@ Core numbers from which dozens of field solutions can be derived without a libra
 * **Human Hydration:** ~3–4 L/day baseline (drinking + basic hygiene); +1–2 L/day in extreme heat or heavy labor.
 * **WHO/IFRC Homemade Oral Rehydration Solution (ORS)** *(for severe diarrhea/dehydration)*:  
   **1 liter clean boiled water + 6 exact level teaspoons sugar + ½ exact level teaspoon salt.** *(Taste check: must be no saltier than tears. **Never heap spoons**—excess salt causes fatal hypernatremia; excess sugar worsens diarrhea. **Discard unused solution after 24 hours.**)*
+* **No-Recipe Cooking Ratios (Volume — Any Mug = 1 Part):**  
+  * **Rice:** `1 : 2` water (simmer covered 15–20 min) &middot; **Split Lentils (Dal):** `1 : 3` water (20–30 min) &middot; **Whole Beans:** soak 8–12h first, then `1 : 3–4` &middot; **Flatbread (Roti):** `2 flour : ~1 warm water + pinch salt` (pan-cook 1–2 min/side).
+* **Sore Throat Home Gargle (Adults / Older Kids):** **½ level tsp salt in 1 cup warm clean water** (gargle 30s, spit); warm **ginger + lemon + honey** (or pinch of salt). *Never give honey to infants <1 year.*
 * **Lacto-Fermentation (Zero-Fridge Vegetable Preservation):**  
   **2%–3% salt by weight** (approx. 20–30g non-iodized salt per 1 kg vegetables/water), submerged completely below brine.
 * **Caloric Baseline:** ~2,000 kcal/day active adult; ~1,500 kcal/day low-activity survival floor.

@@ -44,7 +44,46 @@ When electricity, hospitals, and municipal treatment plants fail, **dehydration,
 
 ---
 
-## 4. Managing Chronic Medications Without Grid Power
+## 4. Supportive Home Remedies for Minor Everyday Ailments
+
+When pharmacies are closed, simple evidence-aligned home remedies can ease **minor, everyday discomfort** while your body recovers. These are **comfort measures only—not cures for serious infections or emergencies.**
+
+* **Sore Throat:**  
+  * **Warm Salt-Water Gargle:** Mix **½ level teaspoon salt in 1 cup (240 ml) warm clean water**, gargle for 30 seconds, and spit out (repeat 2–3×/day; for adults and older children who can gargle safely).
+  * **Warm Ginger + Lemon + Honey (or Pinch of Salt):** Steep sliced fresh ginger in hot clean water, add fresh lemon juice and a spoon of honey (or a pinch of salt if honey is unavailable) to soothe throat irritation.  
+  > [!CAUTION]
+  > **Never give honey to infants under 1 year old** (risk of fatal infant botulism).
+* **Mild Cough & Nasal Congestion:**  
+  * Drink plenty of warm liquids (plain broth, herbal tea, warm clean water) to thin mucus.
+  * **Steam Inhalation:** Lean carefully over a bowl of hot water with a towel draped loosely over your head for 5–10 minutes—keep your face at a safe distance to prevent scalding, and **never leave children unattended** near hot water.
+  * **Saline Nasal Rinse:** Use **only** boiled-and-cooled or distilled water with a tiny pinch of non-iodized salt—never use untreated tap, well, or river water for nasal rinses (rare fatal brain-amoeba risk).
+* **Mild Nausea, Gas & Upset Stomach:**  
+  * Sip warm **ginger tea** (sliced fresh ginger steeped in hot water), **mint**, or **fennel/cumin seed tea**.
+  * Eat small, bland meals (plain boiled rice, banana, dry flatbread/toast) and take small, frequent sips of clean water or homemade ORS.
+* **Minor Insect Bites & Mild Skin Itching:**  
+  * Wash with soap and clean water, apply a **cool damp compress**, a paste of **baking soda + clean water**, or **pure aloe vera gel** on unbroken skin. Avoid scratching to prevent secondary bacterial infection.
+* **Mild Fever Comfort:**  
+  * Dress in light layers, rest, sponge forehead/wrists with a **cool (not icy) damp cloth**, and push fluids/ORS. Never use alcohol rubs or ice baths.
+
+> [!CAUTION]
+> **Red-Flag Warning — When Home Remedies Are NOT Enough:** Seek urgent medical care immediately for **difficulty breathing, chest pain, stiff neck, persistent high fever (>39°C / 102°F or lasting >3 days), bloody diarrhea, inability to keep fluids down, spreading red streaks/pus from a wound, or ANY fever in an infant under 3 months old.**
+
+---
+
+## 5. Menstrual, Infant & Minimal-Water Daily Hygiene
+
+* **Menstrual Care Without Stores:** When disposable pads/tampons run out, fold clean, soft **100% cotton cloth** (cut from clean T-shirts or sheets) into layered pads. Change every 4–6 hours, rinse in cold water first (hot water sets stains), wash thoroughly with **soap**, and **dry completely in direct sunlight** (UV light helps disinfect and prevents yeast/bacterial infections). Use a warm water bottle/cloth on the lower belly and stay hydrated for cramps.
+* **Infant & Toddler Care Offline:**  
+  * **Breastfeeding** remains the safest, sterile, zero-fuel nutrition in a blackout—prioritize clean water and extra calories for nursing mothers.
+  * **Powdered Formula Safety (WHO):** Always mix with **clean boiled water cooled to no less than 70°C (158°F)** (within ~30 minutes of boiling) to kill bacteria in powder, then cool the bottle to feeding temperature before giving to the baby; **never dilute formula** to stretch it.
+  * **Cloth Diapers:** Rinse solids into the sanitation bucket/pit, wash with soap in a dedicated bucket, and sun-dry thoroughly.
+* **Minimal-Water Laundry, Dishes & Dental Care:**  
+  * **Two-Tub Wash:** Wash clothes/dishes in one bucket with minimal soap (or strained wood-ash water for greasy pots), then rinse in a second clean bucket; reuse greywater only on non-edible trees/soil—never on salad greens or near wells.
+  * **Teeth Without Toothpaste:** Brushing thoroughly with a clean toothbrush and **clean water** still removes most plaque; a tiny pinch of **baking soda or fine salt**, or a chewed **neem / miswak twig**, works as a traditional zero-tech brush.
+
+---
+
+## 6. Managing Chronic Medications Without Grid Power
 
 * **Insulin & Refrigerated Medicines:** Most insulin stays usable at room temperature (`15–30°C / 59–86°F`) for up to **28 days** (FDA/CDC), but degrades faster in high heat—never freeze it. Store in the coolest shaded interior room or, in dry climates, an **evaporative clay-pot cooler (Zeer pot)**. **Humidity warning:** evaporative cooling fails in humid weather/monsoons (`>75% RH`); because heat-exposed insulin loses potency, monitor blood glucose closely.
 * **Community Medical Registry:** On Day 2, the Medical Lead should privately catalog neighbors dependent on **insulin, oxygen concentrators, dialysis, asthma inhalers, epilepsy meds, or heart/blood-pressure drugs** so scarce solar power and pharmacy coordination prioritize them first.

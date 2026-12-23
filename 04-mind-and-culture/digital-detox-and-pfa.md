@@ -40,14 +40,14 @@ In a sudden Internet shutdown, **psychological shock and acute anxiety from lost
 
 ---
 
-## 4. Solar-Powered Offline Culture vs. The Analog Transition
+## 4. Healthy Dopamine, Play & Entertainment (With or Without Power)
 
-In **Tiers 1–3** (where local devices and solar chargers still work), people will naturally use saved movies, music, ebooks, and offline games. **Treat this as an asset, not a flaw—with clear guardrails:**
+Humans—especially children and teenagers—**cannot survive on chores and anxiety alone.** Without healthy sources of joy, play, and social dopamine, morale collapses and conflict rises. Match your entertainment to what infrastructure is still working:
 
-| Phase | Smart Cultural Strategy | Guardrail (What to Avoid) |
+| Power State | What Families & Social Groups Can Do | Guardrail (What to Avoid) |
 | :--- | :--- | :--- |
-| **Tiers 1–3 (Solar + Saved Media)** | Host **shared solar-powered outdoor movie nights** or music listening circles—turns private escapism into community bonding and boosts morale. | **Energy Budget Rule:** Essential power (medical devices, radios, lighting) always comes before entertainment. Avoid isolating alone with screens all day. |
-| **Tier 4 (Long-Term / Analog)** | Transition deliberately to **zero-silicon culture**: acoustic music, board/card games, storytelling nights, community theater, sports, journaling, sketching, and physical book-swap libraries. | Never let a community run purely on survival drudgery—schedule weekly rest, play, and celebration days to prevent despair. |
+| **Electricity ON, Internet OFF** *(Tier 1 Net-Dark / Tier 2 Brownout)* | • **Local Multiplayer & Couch Co-Op:** Play split-screen console games, local Wi-Fi/LAN games (no Internet required), or offline single-player campaigns.<br>• **Shared Movie & Music Nights:** Watch downloaded movies/shows or DVDs together on one screen; share offline music playlists and family photo archives.<br>• **Offline Exploration & Creation:** Browse **offline Wikipedia (Kiwix)** trivia together, read ebooks, or dive into offline creative tools (drawing, writing, music DAWs, local coding). | Avoid isolating alone in separate rooms on dead devices—turn saved media into **shared social rituals**. Keep radios/medical devices prioritized during brownouts. |
+| **Zero Electricity** *(Tiers 3–4 Blackout / Analog)* | • **52-Card Deck Games:** One deck unlocks dozens of games for all ages (Rummy, Hearts, Uno-style rules, Bluff, Solitaire, Go Fish).<br>• **Handmade Board Games:** Draw **Chess, Checkers, Carrom, Ludo, Snakes & Ladders, or Mancala (*Pallanguzhi*)** on cardboard or wood using pebbles, bottle caps, or dry beans as pieces.<br>• **Zero-Prop Group Games:** Mafia/Werewolf, Charades, 20 Questions, Word Chain, Pictionary on scrap paper, and evening storytelling circles.<br>• **Active & Cultural Play:** Street cricket/football/tag, neighborhood book swaps & reading aloud to kids, acoustic music/singing, craft/cooking challenges, sketching, and stargazing. | **Energy Budget Rule:** Never drain essential flashlight/radio batteries for games. Schedule a weekly **Rest & Play Hour** so life doesn't become pure survival drudgery. |
 
 ---
 

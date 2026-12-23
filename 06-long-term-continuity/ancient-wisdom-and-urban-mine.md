@@ -39,7 +39,26 @@ Civilizations survive long-term not on microchips, but on **five basic materials
 
 ---
 
-## 4. Living Food Infrastructure & Phenology
+## 4. No-Recipe Survival Cooking, Fuel Saving & Food Storage
+
+Many modern households rely on delivery apps or online recipes. When the Internet and gas/electric stoves go out, you don't need cookbooks—just **5 universal volume ratios** (use any mug or bowl as "1 part"):
+
+| Staple Food | Ratio (Food : Clean Water) | Simple Method |
+| :--- | :--- | :--- |
+| **White Rice** | `1 : 2` | Bring to boil, cover tightly, simmer low **15–20 min** until water absorbs; rest 5 min covered. |
+| **Split Lentils / Dal** | `1 : 3` | Rinse well, simmer **20–30 min** until soft; add salt + a spoon of oil/spices at the end. |
+| **Whole Dried Beans / Chickpeas** | Soak 8–12h, then `1 : 3–4` | **Always soak overnight** (cuts cooking fuel by ~60%), discard soak water, boil until completely tender. |
+| **Oats / Grain Porridge** | `1 : 2–3` | Simmer **5–10 min** with a pinch of salt (or sugar/fruit if available). |
+| **3-Ingredient Flatbread (Roti / Pan Bread)** | `2 flour : ~1 warm water` + pinch salt | Knead into smooth dough, roll/press flat, dry-cook on a hot skillet **1–2 min per side** (no yeast or oven needed). |
+
+* **The Universal 1-Pot Meal Formula:** Combine **`1 Base`** (rice, oats, potatoes, flatbread) + **`1 Protein`** (lentils, beans, eggs, fish/meat) + **`1 Veg/Greens`** + **`Fat/Oil`** + **`Salt & 1–2 Aromatics/Spices`** (onion, garlic, ginger, turmeric, cumin, chili, or pepper). Almost any pantry combination becomes a nourishing meal.
+* **Retained-Heat "Blanket / Haybox" Cooking (Saves 50%+ Fuel):** Bring a lidded pot of rice, dal, or soaked beans to a full boil for **5–10 minutes**, then lift the covered pot straight into a cardboard box or basket lined tightly with thick wool blankets, towels, or dry hay. Close tightly—trapped heat finishes cooking the food safely in **1–2 hours** using **zero extra fire or gas**.
+* **Pest-Proof Dry Food Storage:** Transfer dry rice, lentils, and flour out of paper/thin plastic bags into **airtight glass jars or metal tins** elevated off damp floors. Tucking **dried bay leaves, dried neem leaves, or whole dry chilies** inside grain jars helps deter weevils naturally.
+* **Safe Blackout Lighting:** Use battery/solar LEDs indoors first. If batteries run out, a simple **oil-and-cotton-wick lamp** (vegetable/cooking oil in a heavy ceramic or glass dish with a twisted cotton wick resting on the rim) burns far cleaner and longer than cheap candles—place on a metal/ceramic tray away from curtains and **never leave unattended**.
+
+---
+
+## 5. Living Food Infrastructure & Phenology
 
 * **Heirloom Seed Vaults:** Prioritize open-pollinated, non-hybrid seeds that reproduce true each season; store cool, dark, and bone-dry in sealed glass/clay.
 * **Zero-Electricity Preservation:** Lacto-fermentation (salt brine), sourdough/vinegar/yogurt living cultures, sun-drying, smoking, and underground root cellars.
@@ -50,7 +69,7 @@ Civilizations survive long-term not on microchips, but on **five basic materials
 
 ---
 
-## 5. Living Memory: The "Skill Census" & Guild Rule
+## 6. Living Memory: The "Skill Census" & Guild Rule
 
 Hard drives fail in 5–10 years; paper rots or burns. Preserve civilization inside **human hands and memory**:
 * **Day-30 Skill Census:** Catalog every elder craftsperson (midwives, blacksmiths, vets, herbalists, weavers, cobblers, mechanics).
@@ -59,7 +78,7 @@ Hard drives fail in 5–10 years; paper rots or burns. Preserve civilization ins
 
 ---
 
-## 6. Regional & Climate Adaptation Packs (Template)
+## 7. Regional & Climate Adaptation Packs (Template)
 
 Survival is deeply local. Contributors are encouraged to create regional modules under `regional-packs/` using this structure:
 * `tropical-monsoon/` — Flood-proof sanitation, humidity/mold food storage, malaria/dengue vector control, rainwater harvesting.

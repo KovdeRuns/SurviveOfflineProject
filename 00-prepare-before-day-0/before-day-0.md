@@ -7,11 +7,15 @@ This 1-page checklist covers the highest-leverage actions any household can take
 
 ---
 
-## 1. Paper & Knowledge Backup (Zero-Tech Proof)
+## 1. Paper & Knowledge Backup (Zero-Tech & Flood/Fire Proof)
 - [ ] **Print Key Contacts & Addresses:** Family, nearby friends, local clinics, veterinarians, and an out-of-city meeting point on laminated/waterproof paper.
 - [ ] **Print Local Maps:** Paper road/walking maps of your city/district showing water sources (rivers, wells, lakes), hospitals, pharmacies, and parks.
 - [ ] **Print Medical & Pet Records:** Prescriptions, dosages, allergies, blood types, and pet vaccination/care notes.
-- [ ] **Print Core Playbooks:** Keep a physical binder of this repository (plus *Where There Is No Doctor* / local foraging & first-aid charts).
+- [ ] **Print Core Playbooks (Modular 3-Ring Binder):** Keep a physical binder of reviewed editions (plus *Where There Is No Doctor* / local first-aid charts) so you can swap updated chapters later.
+- [ ] **Protect Paper from Flood & Fire (3-2-1 Rule):**
+  * **Waterproof:** Store binder pages in plastic sheet protectors or a **double zip-lock / dry-bag**; laminate (or clear-tape seal) a **2-page Core Cheat Sheet** (Survival Sutras, water/ORS & cooking ratios, contacts) for your wallet or go-bag.
+  * **Fire & Grab-and-Go:** Keep the binder and vital IDs in a **fire-resistant, waterproof document pouch** near an exit—never in a basement (floods) or attic (fires).
+  * **Redundancy:** Phone PWA + single-file HTML on a waterproof USB/microSD + 1 printed copy at home + 1 copy with a trusted neighbor/relative + memorized Survival Sutras.
 
 ## 2. Offline Digital & Morale Backup (For Tiers 1–3)
 - [ ] **Offline Knowledge:** Download **Kiwix** (Wikipedia + medical/prepper ZIM packs) and offline regional maps (OsmAnd / Organic Maps) onto a spare phone, laptop, or encrypted USB drive.

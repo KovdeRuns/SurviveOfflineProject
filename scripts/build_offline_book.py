@@ -58,6 +58,8 @@ AZ_INDEX = [
     ("Animal Bites & Rabies Washing", "Ch. 03", "chapter-03"),
     ("Anxiety & Panic Attacks (Breathing)", "Ch. 04", "chapter-04"),
     ("Bartering & Community Credits", "Ch. 06", "chapter-06"),
+    ("Blackout Lighting & Oil Lamps", "Ch. 07", "chapter-07"),
+    ("Blanket / Haybox Cooking (Save Fuel)", "Ch. 07", "chapter-07"),
     ("Bleach Water Disinfection Ratio", "Ch. 02", "chapter-02"),
     ("Boiling Water (Safe Duration)", "Ch. 02", "chapter-02"),
     ("Bulletin Boards (Analog News)", "Ch. 06", "chapter-06"),
@@ -65,30 +67,43 @@ AZ_INDEX = [
     ("Cash & Digital Payment Outage", "Ch. 06", "chapter-06"),
     ("Charcoal, Soap, Salt & Lime", "Ch. 07", "chapter-07"),
     ("Choking (Adults, Children & Infants)", "Ch. 02", "chapter-02"),
+    ("Cooking Ratios (Rice, Dal, Roti, Beans)", "Ch. 07", "chapter-07"),
+    ("Cough, Congestion & Steam Inhalation", "Ch. 02", "chapter-02"),
     ("CPR (Hands-Only Resuscitation)", "Ch. 02", "chapter-02"),
+    ("Dental & Minimal-Water Laundry Care", "Ch. 02", "chapter-02"),
     ("Diarrhea & Homemade ORS Formula", "Ch. 02", "chapter-02"),
     ("Dog / Animal Bites & Rabies Wash", "Ch. 02", "chapter-02"),
+    ("Dopamine, Games & Offline Entertainment", "Ch. 04", "chapter-04"),
+    ("Electric Fencing Failure (Livestock)", "Ch. 03", "chapter-03"),
     ("Elevators & High-Rise Outages", "Ch. 01", "chapter-01"),
     ("Fermentation (Zero-Fridge Food)", "Ch. 08", "chapter-08"),
     ("Fire Safety Without 911/Hydrants", "Ch. 01", "chapter-01"),
+    ("Flood & Fire Paper Protection (3-2-1)", "Ch. 10", "chapter-10"),
     ("Floodwater & Leptospirosis Safety", "Ch. 09", "chapter-09"),
     ("Fractures & Emergency Splinting", "Ch. 02", "chapter-02"),
     ("Heatwave & Passive Cooling (Zeer Pot)", "Ch. 09", "chapter-09"),
     ("Heirloom Seeds & Living Food", "Ch. 07", "chapter-07"),
+    ("Home Remedies (Sore Throat, Nausea, Bites)", "Ch. 02", "chapter-02"),
     ("Hypothermia & Cold Exposure", "Ch. 02", "chapter-02"),
+    ("Infant Formula & Cloth Diapers Offline", "Ch. 02", "chapter-02"),
     ("Insulin & Medicine Storage (No Fridge)", "Ch. 02", "chapter-02"),
     ("Leadership (5-Role Crisis Council)", "Ch. 05", "chapter-05"),
     ("Livestock & Working Animals", "Ch. 03", "chapter-03"),
+    ("Menstrual Hygiene Without Stores", "Ch. 02", "chapter-02"),
     ("Minimum Viable Household Kit", "Ch. 08", "chapter-08"),
     ("Mosquitoes & Vector Control", "Ch. 09", "chapter-09"),
-    ("Movies & Solar Media Balance", "Ch. 04", "chapter-04"),
+    ("Movies & Local Power-On Games", "Ch. 04", "chapter-04"),
+    ("Pest-Proof Dry Grain Storage", "Ch. 07", "chapter-07"),
+    ("Pet Stress, Escape & Indoor Toilets", "Ch. 03", "chapter-03"),
     ("Pocket Survival Sutras (8 Rules)", "Ch. 08", "chapter-08"),
     ("Radio & Written Runner Comms", "Ch. 06", "chapter-06"),
     ("Rainwater Harvesting (First-Flush)", "Ch. 09", "chapter-09"),
     ("Reconnecting Safely After Outage", "Ch. 11", "chapter-11"),
     ("Sanitation & Two-Bucket Toilets", "Ch. 02", "chapter-02"),
+    ("Smart Locks & Electric Gates (Override)", "Ch. 01", "chapter-01"),
     ("Social Media Withdrawal", "Ch. 04", "chapter-04"),
     ("SODIS (Solar Water Disinfection)", "Ch. 02", "chapter-02"),
+    ("Sore Throat (Salt Gargle, Ginger & Lemon)", "Ch. 02", "chapter-02"),
     ("Window Color Signals (Green/Yellow/Red)", "Ch. 06", "chapter-06"),
     ("Wound Cleaning & Bleeding Control", "Ch. 02", "chapter-02"),
 ]
@@ -167,6 +182,10 @@ def markdown_to_html(md_text: str, chapter_num: str) -> str:
                 h2_count += 1
                 sec_id = f"ch-{chapter_num}-sec-{h2_count}"
                 out.append(f'<h3 id="{sec_id}">{render_inline(heading_text)}</h3>')
+            elif level == 3:
+                h2_count += 1
+                sub_id = f"ch-{chapter_num}-sub-{h2_count}"
+                out.append(f'<h4 id="{sub_id}">{render_inline(heading_text)}</h4>')
             else:
                 out.append(f"<h{html_level}>{render_inline(heading_text)}</h{html_level}>")
             i += 1
@@ -280,7 +299,15 @@ def markdown_to_html(md_text: str, chapter_num: str) -> str:
 def build() -> Path:
     DIST_DIR.mkdir(parents=True, exist_ok=True)
     sidebar_items: list[str] = []
+    print_toc_items: list[str] = []
     sections: list[str] = []
+
+    sidebar_groups = {
+        "01": "Emergency & Care",
+        "04": "Mind & Community",
+        "07": "Living & Reference",
+        "10": "Prepare & Appendix",
+    }
 
     for num, short_title, category, rel_path in CHAPTERS:
         full_path = ROOT / rel_path
@@ -288,16 +315,29 @@ def build() -> Path:
             continue
         raw = full_path.read_text(encoding="utf-8")
         anchor = f"chapter-{num}"
+        if num in sidebar_groups:
+            sidebar_items.append(
+                f'<li class="nav-group-label">{html.escape(sidebar_groups[num])}</li>'
+            )
         sidebar_items.append(
             f'<li><a href="#{anchor}" class="nav-link">'
             f'<span class="ch-num">{num}</span>'
             f'<span class="ch-meta"><strong>{html.escape(short_title)}</strong>'
             f'<small>{html.escape(category)}</small></span></a></li>'
         )
+        print_toc_items.append(
+            f'<div class="print-toc-row">'
+            f'<span class="print-toc-num">CH {num}</span>'
+            f'<span class="print-toc-title"><strong>{html.escape(short_title)}</strong> — {html.escape(category)}</span>'
+            f'</div>'
+        )
         body_html = markdown_to_html(raw, num)
         sections.append(
-            f'<section id="{anchor}" class="chapter" data-title="{html.escape(short_title)}">\n'
-            f'  <div class="chapter-kicker">CHAPTER {num} &middot; {html.escape(category.upper())}</div>\n'
+            f'<section id="{anchor}" class="chapter" data-ch="{num}" data-title="{html.escape(short_title)}">\n'
+            f'  <div class="chapter-head-row">\n'
+            f'    <div class="chapter-kicker">CHAPTER {num} &middot; {html.escape(category.upper())}</div>\n'
+            f'    <span class="print-tab">CH {num}</span>\n'
+            f'  </div>\n'
             f"{body_html}\n"
             f"</section>"
         )
@@ -476,6 +516,15 @@ def build() -> Path:
       margin: 0;
       padding: 0;
     }}
+    .nav-group-label {{
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0.7rem 0.55rem 0.25rem;
+    }}
+    .nav-group-label:first-child {{ padding-top: 0.2rem; }}
     .nav-link {{
       display: flex;
       align-items: center;
@@ -520,15 +569,15 @@ def build() -> Path:
     /* Mobile top bar */
     .mobile-bar {{
       display: none;
+      flex-direction: column;
       position: sticky;
       top: 0;
       z-index: 30;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 0.7rem 1rem;
-      align-items: center;
+      padding: 0.6rem 0.9rem;
+      align-items: stretch;
       justify-content: space-between;
-      gap: 0.75rem;
     }}
 
     /* Cover & Emergency Quick-Jump */
@@ -771,6 +820,70 @@ def build() -> Path:
       color: var(--muted);
     }}
     .edition-note strong {{ color: var(--fg); }}
+    .quick-card .qc-ch {{
+      display: inline-block;
+      margin-top: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }}
+    .chapter-head-row {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }}
+    .print-tab {{
+      display: none;
+    }}
+    .print-toc {{
+      display: none;
+    }}
+    .search-hits {{
+      margin-top: 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }}
+    .search-hit-chip {{
+      display: inline-block;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--link);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+    }}
+    .search-hit-chip:hover {{ border-color: var(--accent); }}
+    .fab-top {{
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 35;
+      padding: 0.55rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    }}
+    .fab-top:hover {{ opacity: 0.92; }}
+    .mobile-bar-top {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }}
+    .mobile-search-wrap {{
+      width: 100%;
+      margin-top: 0.45rem;
+    }}
 
     /* Clean Print / PDF Mode */
     @page {{
@@ -782,6 +895,44 @@ def build() -> Path:
       }}
     }}
     @media print {{
+      .print-toc {{
+        display: block;
+        margin: 0.9rem 0 1rem;
+        padding: 0.75rem 0.9rem;
+        border: 1px solid #888;
+        border-radius: 6px;
+        page-break-inside: avoid;
+      }}
+      .print-toc-heading {{
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0 0 0.45rem;
+      }}
+      .print-toc-grid {{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.25rem 1rem;
+        font-size: 8.5pt;
+      }}
+      .print-toc-row {{
+        display: flex;
+        gap: 0.4rem;
+        align-items: baseline;
+      }}
+      .print-toc-num {{
+        font-weight: 800;
+        min-width: 34px;
+      }}
+      .print-tab {{
+        display: inline-block;
+        padding: 0.15rem 0.55rem;
+        border: 2px solid #000;
+        font-size: 9pt;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+      }}
       body, body.dark {{
         --bg: #fff;
         --surface: #fff;
@@ -816,12 +967,18 @@ def build() -> Path:
 <body>
   <a class="skip-link no-print" href="#main-content">Skip to main content</a>
   <div class="mobile-bar no-print">
-    <strong>SurviveOffline Handbook</strong>
-    <div style="display:flex;gap:0.4rem;">
-      <button class="btn" onclick="toggleTheme()">Dark</button>
-      <button class="btn" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button>
+    <div class="mobile-bar-top">
+      <strong>SurviveOffline Handbook</strong>
+      <div style="display:flex;gap:0.4rem;">
+        <button class="btn" onclick="toggleTheme()">Dark</button>
+        <button class="btn" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button>
+      </div>
+    </div>
+    <div class="mobile-search-wrap">
+      <input id="mobileSearchBox" class="search-input" type="search" placeholder="Search: water, throat, rice, fence, games..." aria-label="Search handbook on mobile" />
     </div>
   </div>
+  <a class="fab-top no-print" href="#main-content" aria-label="Jump to top and quick actions">&uarr; Top / Urgent</a>
 
   <div class="layout">
     <aside id="sidebar" class="sidebar no-print">
@@ -865,36 +1022,52 @@ def build() -> Path:
       <div class="quick-grid">
         <a class="quick-card urgent" href="#chapter-01">
           <strong>Power / Net Just Died</strong>
-          <span>Hour-by-hour first 72h checklist</span>
+          <span>Hour-by-hour first 72h &amp; smart-lock check</span>
+          <span class="qc-ch">&rarr; Ch. 01</span>
         </a>
         <a class="quick-card urgent" href="#chapter-02">
-          <strong>Safe Water &amp; Toilets</strong>
-          <span>Boiling, bleach, SODIS &amp; sanitation</span>
+          <strong>Safe Water, First Aid &amp; Remedies</strong>
+          <span>Boiling, bleach, ORS, sore throat &amp; hygiene</span>
+          <span class="qc-ch">&rarr; Ch. 02</span>
         </a>
         <a class="quick-card urgent" href="#chapter-04">
-          <strong>Panic or Anxiety Attack</strong>
-          <span>Breathing reset &amp; digital withdrawal</span>
+          <strong>Panic, Withdrawal &amp; Games</strong>
+          <span>Breathing reset &amp; family play (power on/off)</span>
+          <span class="qc-ch">&rarr; Ch. 04</span>
         </a>
         <a class="quick-card" href="#chapter-03">
-          <strong>Pets, Livestock &amp; Strays</strong>
-          <span>Safe food, water &amp; bite washing</span>
+          <strong>Pets, Livestock &amp; Dead Fences</strong>
+          <span>Pet stress, safe food &amp; zero-power kraals</span>
+          <span class="qc-ch">&rarr; Ch. 03</span>
+        </a>
+        <a class="quick-card" href="#chapter-07">
+          <strong>No-Recipe Cooking &amp; Storage</strong>
+          <span>Rice/dal/roti ratios, haybox &amp; oil lamps</span>
+          <span class="qc-ch">&rarr; Ch. 07</span>
         </a>
         <a class="quick-card" href="#chapter-06">
           <strong>No Phones / Bartering</strong>
           <span>Bulletin boards, runners &amp; trade</span>
-        </a>
-        <a class="quick-card" href="#chapter-09">
-          <strong>Heatwave or Floods</strong>
-          <span>Monsoon cooling, rain &amp; mosquitoes</span>
+          <span class="qc-ch">&rarr; Ch. 06</span>
         </a>
         <a class="quick-card" href="#chapter-08">
           <strong>Pocket Memory Card</strong>
-          <span>8 Survival Sutras &amp; ORS formula</span>
+          <span>8 Survival Sutras, ORS &amp; cooking ratios</span>
+          <span class="qc-ch">&rarr; Ch. 08</span>
         </a>
         <a class="quick-card" href="#az-index">
           <strong>A–Z Everyday Index</strong>
           <span>Look up any topic in 5 seconds</span>
+          <span class="qc-ch">&rarr; Back Index</span>
         </a>
+      </div>
+
+      <div class="print-toc">
+        <div class="print-toc-heading">Printed Binder Map &middot; Table of Contents</div>
+        <div class="print-toc-grid">
+          {''.join(print_toc_items)}
+          <div class="print-toc-row"><span class="print-toc-num">A–Z</span><span class="print-toc-title"><strong>A–Z Everyday Emergency Index</strong> — Back of Binder</span></div>
+        </div>
       </div>
 
       <div id="searchStatus" class="no-print"></div>
@@ -952,32 +1125,68 @@ def build() -> Path:
       }} catch (e) {{}}
     }});
 
-    // Instant multi-word (token AND) offline search across chapters
+    // Instant multi-word (token AND) offline search across chapters & jump-to-heading chips
     const searchBox = document.getElementById('searchBox');
+    const mobileSearchBox = document.getElementById('mobileSearchBox');
     const searchStatus = document.getElementById('searchStatus');
     const chapters = Array.from(document.querySelectorAll('section.chapter'));
 
-    searchBox.addEventListener('input', () => {{
-      const raw = searchBox.value.trim();
-      const tokens = raw.toLowerCase().split(/\\s+/).filter(Boolean);
+    function runSearch(raw) {{
+      const q = raw.trim();
+      const tokens = q.toLowerCase().split(/\\s+/).filter(Boolean);
       if (!tokens.length) {{
         chapters.forEach(ch => ch.style.display = '');
         searchStatus.style.display = 'none';
         return;
       }}
       let matches = 0;
+      const jumpLinks = [];
       chapters.forEach(ch => {{
         const text = ch.textContent.toLowerCase();
         const hit = tokens.every(tok => text.includes(tok));
         ch.style.display = hit ? '' : 'none';
-        if (hit) matches++;
+        if (hit) {{
+          matches++;
+          const chNum = ch.getAttribute('data-ch') || '';
+          const headings = Array.from(ch.querySelectorAll('h3[id], h4[id]'));
+          let addedHeading = false;
+          headings.forEach(h => {{
+            if (tokens.some(tok => h.textContent.toLowerCase().includes(tok))) {{
+              jumpLinks.push(`<a class="search-hit-chip" href="#${{h.id}}">Ch.${{chNum}}: ${{h.textContent.replace(/</g, '&lt;')}}</a>`);
+              addedHeading = true;
+            }}
+          }});
+          if (!addedHeading) {{
+            const title = (ch.getAttribute('data-title') || ch.id).replace(/</g, '&lt;');
+            jumpLinks.push(`<a class="search-hit-chip" href="#${{ch.id}}">Ch.${{chNum}}: ${{title}}</a>`);
+          }}
+        }}
       }});
-      const safeQ = raw.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeQ = q.replace(/</g, '&lt;').replace(/>/g, '&gt;');
       searchStatus.style.display = 'block';
       searchStatus.innerHTML = matches > 0
-        ? `Showing <strong>${{matches}}</strong> chapter(s) matching "<strong>${{safeQ}}</strong>". <a href="#" onclick="searchBox.value='';searchBox.dispatchEvent(new Event('input'));return false;">Clear search</a>`
-        : `No chapters matched "<strong>${{safeQ}}</strong>". Try the <a href="#az-index" onclick="searchBox.value='';searchBox.dispatchEvent(new Event('input'));">A–Z Index</a>.`;
-    }});
+        ? `<div>Found <strong>${{matches}}</strong> chapter(s) matching "<strong>${{safeQ}}</strong>". <a href="#" onclick="clearSearch();return false;">Clear</a></div><div class="search-hits">${{jumpLinks.slice(0, 12).join('')}}</div>`
+        : `No chapters matched "<strong>${{safeQ}}</strong>". Try the <a href="#az-index" onclick="clearSearch();">A–Z Index</a>.`;
+    }}
+
+    function clearSearch() {{
+      if (searchBox) searchBox.value = '';
+      if (mobileSearchBox) mobileSearchBox.value = '';
+      runSearch('');
+    }}
+
+    if (searchBox) {{
+      searchBox.addEventListener('input', () => {{
+        if (mobileSearchBox) mobileSearchBox.value = searchBox.value;
+        runSearch(searchBox.value);
+      }});
+    }}
+    if (mobileSearchBox) {{
+      mobileSearchBox.addEventListener('input', () => {{
+        if (searchBox) searchBox.value = mobileSearchBox.value;
+        runSearch(mobileSearchBox.value);
+      }});
+    }}
 
     // Register Offline PWA Service Worker (activates over HTTPS / localhost; silent over file://)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {{

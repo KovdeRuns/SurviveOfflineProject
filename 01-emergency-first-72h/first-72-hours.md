@@ -16,8 +16,9 @@
 4. **High-Rise & Accessibility Check:**  
    * **Never use elevators** during unstable power.
    * Immediately knock on the doors of elderly, deaf, blind, or mobility-impaired neighbors—especially on upper floors—to confirm they have water, medications, and a buddy.
-5. **Reunite Family & Account for Animals:**  
-   Execute your pre-agreed rally plan. Keep pets indoors or leashed—animals sense human panic and bolt easily.
+5. **Reunite Family, Check Locks & Account for Animals:**  
+   * Execute your pre-agreed rally plan. Keep pets indoors or leashed—animals sense human panic and bolt easily.
+   * **Smart Locks & Electric Gates:** Locate physical override keys immediately before smart-lock batteries die; know how to manually release electric garage doors/gates so neither people nor vehicles get trapped.
 
 ---
 
