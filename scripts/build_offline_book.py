@@ -455,6 +455,7 @@ def build() -> Path:
       background: var(--bg);
       color: var(--fg);
       line-height: 1.62;
+      overflow-x: clip;
     }}
 
     /* Layout */
@@ -580,8 +581,19 @@ def build() -> Path:
     main.content {{
       margin-left: var(--sidebar-w);
       flex: 1;
-      padding: 2rem 2.25rem 4rem;
+      min-width: 0;
+      width: 100%;
+      padding: 2rem 2.25rem 4.5rem;
       max-width: 980px;
+    }}
+    section.chapter, section.az-index, h3[id], h4[id], #main-content {{
+      scroll-margin-top: 20px;
+    }}
+    section.chapter, .hero, section.az-index, blockquote.callout {{
+      overflow-wrap: break-word;
+    }}
+    code, a {{
+      overflow-wrap: anywhere;
     }}
 
     /* Mobile top bar */
@@ -733,7 +745,7 @@ def build() -> Path:
       text-transform: uppercase;
       margin-bottom: 0.2rem;
     }}
-    .table-wrap {{ overflow-x: auto; margin: 1rem 0; }}
+    .table-wrap {{ max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1rem 0; }}
     table {{
       width: 100%;
       border-collapse: collapse;
@@ -814,18 +826,76 @@ def build() -> Path:
       white-space: nowrap;
     }}
 
+    /* Drawer backdrop & mobile close button */
+    .drawer-backdrop {{
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      z-index: 45;
+    }}
+    .drawer-backdrop.open {{ display: block; }}
+    .drawer-close {{
+      display: none;
+      flex: 0 0 auto;
+      padding: 0.3rem 0.6rem;
+    }}
+    .brand-row {{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }}
+    .mobile-search-results {{
+      display: none;
+      margin-top: 0.45rem;
+      padding: 0.55rem 0.65rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      max-height: 32vh;
+      overflow-y: auto;
+    }}
+
     /* Responsive mobile */
     @media (max-width: 860px) {{
       .mobile-bar {{ display: flex; }}
+      .drawer-close {{ display: inline-block; }}
       aside.sidebar {{
+        z-index: 50;
         transform: translateX(-100%);
         transition: transform 0.2s ease;
-        width: 82%;
+        width: 84%;
         max-width: 310px;
       }}
-      aside.sidebar.open {{ transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.25); }}
-      main.content {{ margin-left: 0; padding: 1.15rem 1rem 3rem; }}
-      section.chapter, .hero, section.az-index {{ padding: 1.25rem 1.15rem; }}
+      aside.sidebar.open {{ transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.3); }}
+      aside.sidebar .tools .search-input {{ display: none; }}
+      .search-input {{ font-size: 16px; }}
+      main.content {{ margin-left: 0; padding: 0.9rem 0.85rem 4.75rem; }}
+      section.chapter, .hero, section.az-index {{ padding: 1.05rem 0.95rem; margin-bottom: 1.25rem; }}
+      section.chapter, section.az-index, h3[id], h4[id], #main-content {{ scroll-margin-top: 124px; }}
+      .quick-grid {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+        margin-bottom: 1.5rem;
+      }}
+      .quick-card {{ padding: 0.65rem 0.7rem; }}
+      .quick-card strong {{ font-size: 0.85rem; line-height: 1.25; }}
+      .quick-card span {{ font-size: 0.74rem; line-height: 1.3; }}
+      .az-grid {{ grid-template-columns: 1fr; }}
+    }}
+    @media (max-width: 600px) {{
+      .hero h1 {{ font-size: 1.45rem; }}
+      .hero-tag {{ font-size: 0.68rem; }}
+      section.chapter h2.chapter-title, section.az-index h2.chapter-title {{ font-size: 1.32rem; }}
+      section.chapter h3 {{ font-size: 1.1rem; }}
+      th, td {{ font-size: 0.82rem; padding: 0.42rem 0.48rem; }}
+      ol.sutra-card {{ padding: 0.9rem 0.95rem 0.9rem 1.75rem; }}
+      footer.handbook-footer {{ padding: 1rem; }}
+    }}
+    @media (max-width: 340px) {{
+      .quick-grid {{ grid-template-columns: 1fr; }}
     }}
 
     .edition-note {{
@@ -879,8 +949,8 @@ def build() -> Path:
     .search-hit-chip:hover {{ border-color: var(--accent); }}
     .fab-top {{
       position: fixed;
-      right: 1rem;
-      bottom: 1rem;
+      right: 0.9rem;
+      bottom: max(1rem, env(safe-area-inset-bottom));
       z-index: 35;
       padding: 0.55rem 0.85rem;
       border-radius: 999px;
@@ -986,22 +1056,27 @@ def build() -> Path:
   <a class="skip-link no-print" href="#main-content">Skip to main content</a>
   <div class="mobile-bar no-print">
     <div class="mobile-bar-top">
-      <strong>SurviveOffline Handbook</strong>
+      <strong>SurviveOffline</strong>
       <div style="display:flex;gap:0.4rem;">
-        <button class="btn" onclick="toggleTheme()">Dark</button>
-        <button class="btn" onclick="document.getElementById('sidebar').classList.toggle('open')">Menu</button>
+        <button class="btn" id="mobileThemeBtn" onclick="toggleTheme()">Dark</button>
+        <button class="btn" onclick="openDrawer()">Menu</button>
       </div>
     </div>
     <div class="mobile-search-wrap">
       <input id="mobileSearchBox" class="search-input" type="search" placeholder="Search: water, throat, rice, fence, games..." aria-label="Search handbook on mobile" />
     </div>
+    <div id="mobileSearchResults" class="mobile-search-results"></div>
   </div>
+  <div id="drawerBackdrop" class="drawer-backdrop no-print" onclick="closeDrawer()"></div>
   <a class="fab-top no-print" href="#main-content" aria-label="Jump to top and quick actions">&uarr; Top / Urgent</a>
 
   <div class="layout">
     <aside id="sidebar" class="sidebar no-print">
       <div class="brand">
-        <div class="brand-title">SurviveOffline Handbook</div>
+        <div class="brand-row">
+          <div class="brand-title">SurviveOffline Handbook</div>
+          <button class="btn drawer-close" onclick="closeDrawer()" aria-label="Close menu">&times; Close</button>
+        </div>
         <div class="brand-sub">Offline &amp; Print-Ready Field Guide</div>
       </div>
       <div class="tools">
@@ -1103,7 +1178,7 @@ def build() -> Path:
 
       <footer class="handbook-footer">
         <p><strong>Safety &amp; Medical Disclaimer:</strong> This handbook is an open-source educational and disaster-preparedness reference. It is <strong>not</strong> a substitute for licensed medical, veterinary, engineering, or emergency services when those services are available. Always verify local regulations and consult qualified professionals before a crisis.</p>
-        <p><strong>v1.0 Scope Note:</strong> Covers immediate outage stabilization, water/sanitation, austere first aid (bleeding, burns, CPR, choking, bites, fractures, hypothermia, ORS), pet/livestock care, mental health, and community resilience. For childbirth, infant care, or advanced clinical/cold-climate emergencies, pair this binder with local Red Cross or Hesperian Health Guides manuals.</p>
+        <p><strong>v1.0 Scope Note:</strong> Covers immediate outage stabilization, water/sanitation, austere first aid (bleeding, burns, CPR, choking, bites, fractures, hypothermia, ORS), everyday home remedies, pet/livestock care, mental health, no-recipe cooking, comms/transport, and climate packs (Monsoon, Sub-Zero Winter, Extreme Heat). For childbirth, advanced trauma, or clinical emergencies, pair this binder with local Red Cross or Hesperian Health Guides manuals.</p>
         <p><strong>License &amp; Sharing (CC BY-SA 4.0):</strong> SurviveOfflineProject documentation is freely licensed under <em>Creative Commons Attribution-ShareAlike 4.0 International</em> (build scripts under MIT). You are encouraged to print, mirror, translate, and share this handbook offline with attribution. Edition: <strong>{EDITION_VERSION} ({EDITION_STATUS})</strong> &middot; Built {BUILD_DATE} &middot; Build ID: <code>__BUILD_HASH__</code>.</p>
       </footer>
     </main>
@@ -1114,6 +1189,8 @@ def build() -> Path:
       document.body.classList.toggle('dark', isDark);
       const btn = document.getElementById('themeBtn');
       if (btn) btn.textContent = isDark ? 'Light Mode' : 'OLED Dark';
+      const mBtn = document.getElementById('mobileThemeBtn');
+      if (mBtn) mBtn.textContent = isDark ? 'Light' : 'Dark';
     }}
     function toggleTheme() {{
       const next = !document.body.classList.contains('dark');
@@ -1124,11 +1201,23 @@ def build() -> Path:
       if (localStorage.getItem('survive-offline-theme') === 'dark') applyTheme(true);
     }} catch (e) {{}}
 
-    // Close mobile drawer when clicking a nav link
+    function openDrawer() {{
+      document.getElementById('sidebar').classList.add('open');
+      const bd = document.getElementById('drawerBackdrop');
+      if (bd) bd.classList.add('open');
+    }}
+    function closeDrawer() {{
+      document.getElementById('sidebar').classList.remove('open');
+      const bd = document.getElementById('drawerBackdrop');
+      if (bd) bd.classList.remove('open');
+    }}
+
+    // Close mobile drawer when clicking a nav link or pressing Escape
     document.querySelectorAll('.nav-link').forEach(link => {{
-      link.addEventListener('click', () => {{
-        document.getElementById('sidebar').classList.remove('open');
-      }});
+      link.addEventListener('click', closeDrawer);
+    }});
+    document.addEventListener('keydown', (e) => {{
+      if (e.key === 'Escape') closeDrawer();
     }});
 
     // Persist checklist progress locally using stable label-based keys (100% offline)
@@ -1147,6 +1236,7 @@ def build() -> Path:
     const searchBox = document.getElementById('searchBox');
     const mobileSearchBox = document.getElementById('mobileSearchBox');
     const searchStatus = document.getElementById('searchStatus');
+    const mobileSearchResults = document.getElementById('mobileSearchResults');
     const chapters = Array.from(document.querySelectorAll('section.chapter'));
 
     function runSearch(raw) {{
@@ -1155,6 +1245,7 @@ def build() -> Path:
       if (!tokens.length) {{
         chapters.forEach(ch => ch.style.display = '');
         searchStatus.style.display = 'none';
+        if (mobileSearchResults) mobileSearchResults.style.display = 'none';
         return;
       }}
       let matches = 0;
@@ -1170,21 +1261,30 @@ def build() -> Path:
           let addedHeading = false;
           headings.forEach(h => {{
             if (tokens.some(tok => h.textContent.toLowerCase().includes(tok))) {{
-              jumpLinks.push(`<a class="search-hit-chip" href="#${{h.id}}">Ch.${{chNum}}: ${{h.textContent.replace(/</g, '&lt;')}}</a>`);
+              jumpLinks.push(`<a class="search-hit-chip" href="#${{h.id}}" onclick="hideMobileResults()">Ch.${{chNum}}: ${{h.textContent.replace(/</g, '&lt;')}}</a>`);
               addedHeading = true;
             }}
           }});
           if (!addedHeading) {{
             const title = (ch.getAttribute('data-title') || ch.id).replace(/</g, '&lt;');
-            jumpLinks.push(`<a class="search-hit-chip" href="#${{ch.id}}">Ch.${{chNum}}: ${{title}}</a>`);
+            jumpLinks.push(`<a class="search-hit-chip" href="#${{ch.id}}" onclick="hideMobileResults()">Ch.${{chNum}}: ${{title}}</a>`);
           }}
         }}
       }});
       const safeQ = q.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      searchStatus.style.display = 'block';
-      searchStatus.innerHTML = matches > 0
+      const resultHtml = matches > 0
         ? `<div>Found <strong>${{matches}}</strong> chapter(s) matching "<strong>${{safeQ}}</strong>". <a href="#" onclick="clearSearch();return false;">Clear</a></div><div class="search-hits">${{jumpLinks.slice(0, 12).join('')}}</div>`
         : `No chapters matched "<strong>${{safeQ}}</strong>". Try the <a href="#az-index" onclick="clearSearch();">A–Z Index</a>.`;
+      searchStatus.style.display = 'block';
+      searchStatus.innerHTML = resultHtml;
+      if (mobileSearchResults) {{
+        mobileSearchResults.style.display = 'block';
+        mobileSearchResults.innerHTML = resultHtml;
+      }}
+    }}
+
+    function hideMobileResults() {{
+      if (mobileSearchResults) mobileSearchResults.style.display = 'none';
     }}
 
     function clearSearch() {{
